@@ -82,7 +82,7 @@ Starting with v1.37, it is recommended that any requirement covered by an automa
 - A completed conformance checklist (YAML file)
 - Public documentation showing how your platform meets each requirement
 - (Recommended for v1.37+) Automated test artifacts (`e2e.log`, `junit.xml`, or `results.json`) for requirements covered by automated tests
-- Your product logo in vector format (SVG, EPS, or AI)
+- (Optional) Your product logo in vector format (SVG, EPS, or AI). If omitted, your company logo is used
 - Proof of Kubernetes conformance
 
 **Note:** Starting with v1.37, automated tests are available and recommended for applicable requirements. For earlier versions or requirements without automated tests, certification is based on documentation-backed self-assessment.
