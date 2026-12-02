@@ -1,0 +1,108 @@
+# Kubernetes AI Conformance Checklist
+# Notes: This checklist is based on the Kubernetes AI Conformance document.
+# Participants should fill in the 'status', 'evidence', and 'notes' fields for each requirement.
+
+metadata:
+  kubernetesVersion: v1.35
+  platformName: Hikube
+  platformVersion: v1.5.2
+  vendorName: Hidora
+  websiteUrl: https://hikube.cloud/
+  repoUrl: ""
+  documentationUrl: https://docs.hikube.cloud/
+  productLogoUrl: https://raw.githubusercontent.com/cncf/landscape/master/hosted_logos/hikube.svg
+  description: "Hikube is a sovereign Swiss cloud platform providing managed multi-tenant Kubernetes clusters with NVIDIA GPU node pools, autoscaling and integrated monitoring across three Swiss datacenters."
+  contactEmailAddress: contact@hidora.io
+  k8sConformanceUrl: https://github.com/cncf/k8s-conformance/tree/master/v1.35/hikube
+
+spec:
+  accelerators:
+    - id: dra_support
+      description: "Support Dynamic Resource Allocation (DRA) APIs to enable more flexible and fine-grained resource requests beyond simple counts."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "e2e.log"
+      notes: "Hikube managed Kubernetes clusters serve resource.k8s.io/v1 with DeviceClass, ResourceClaim, ResourceClaimTemplate and ResourceSlice. Verified on a Hikube cluster running Kubernetes v1.35.6. GPUs are exposed through the NVIDIA device plugin by default; a DRA driver can be installed by the cluster owner."
+    - id: driver_runtime_management
+      description: "Provide a verifiable mechanism for ensuring that compatible accelerator drivers and corresponding container runtime configurations are correctly installed and maintained on nodes with accelerators. Once the accelerator supports exposing driver and runtime version information as part of DRA, then the platform should use the DRA mechanism for verification."
+      level: SHOULD
+      status: "Implemented"
+      evidence:
+        - "e2e.log"
+      notes: "The GPU Operator addon installs and maintains the device plugin, GPU Feature Discovery, DCGM exporter and validators on GPU node pools; the host driver and NVIDIA container runtime are provided by the node image. GPU Feature Discovery advertises the driver version as node label nvidia.com/cuda.driver-version.full. TestAcceleratorDriverRuntimeManagement (kubernetes-sigs/ai-conformance) passed on an NVIDIA A100 80GB PCIe node with driver 595.71.05."
+    - id: gpu_sharing
+      description: "For accelerators that support static GPU sharing, provide well-defined mechanisms for at least one GPU sharing strategy to improve utilization for workloads that do not require a full dedicated GPU. If hardware-level partitioning is supported, then these fractional GPU resources should be exposed as schedulable resources. If software-based sharing (e.g. time-slicing) is supported, then oversubscription of GPUs should be allowed. Forward-looking: Once the accelerator supports static GPU sharing as part of DRA, the platform should expose the DRA mechanism to allow users to leverage static GPU sharing. Once the accelerator supports dynamic GPU sharing as part of DRA and the partitionable devices feature is GA, the platform should expose the DRA mechanism to allow users to leverage dynamic GPU sharing."
+      level: SHOULD
+      status: "Implemented"
+      evidence:
+        - "e2e.log"
+      notes: "Software sharing is available through the HAMi addon and through GPU Operator time-slicing. Time-slicing was verified on an A100 80GB node advertising nvidia.com/gpu: 2, on which TestHPAAutoscaling ran two GPU pods at once. MIG partitioning is managed by the GPU Operator MIG manager on supported GPUs."
+    - id: virtualized_accelerator
+      description: "For accelerators that support virtualized accelerator technologies (e.g. vGPU), provide well-defined mechanisms for these to be exposed and managed, maintaining consistency with physical fractional GPUs. Forward-looking: Once the accelerator supports virtualized accelerator technologies as part of DRA, then the platform should use the DRA mechanism."
+      level: SHOULD
+      status: "Implemented"
+      evidence: []
+      notes: "Worker nodes run as KubeVirt virtual machines. A node pool declares the GPU model and count to attach (for example NVIDIA L40S or A100 80GB) and the GPU is passed through to the worker VM, then exposed to workloads through the same nvidia.com/gpu resource model as bare-metal nodes."
+  networking:
+    - id: ai_inference
+      description: "Support the Kubernetes Gateway API with an implementation for advanced traffic management for inference services, which enables capabilities like weighted traffic splitting, header-based routing (for OpenAI protocol headers), and optional integration with service meshes."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "https://docs.hikube.cloud/en/services/kubernetes/plugins/gateway-api/"
+        - "e2e.log"
+      notes: "Gateway API is a cluster addon and Cilium provides the implementation (GatewayClass cilium, controller io.cilium/gateway-controller). TestGatewayAPIInference passed: 20/20 requests carrying OpenAI-Project: ai-conformance-canary were routed to model-v2, and a 70/30 weighted split was measured at 354/146 over 500 requests."
+  schedulingOrchestration:
+    - id: gang_scheduling
+      description: "The platform must allow for the installation and successful operation of at least one gang scheduling solution that ensures all-or-nothing scheduling for distributed AI workloads (e.g. Kueue, Volcano, etc.) To be conformant, the vendor must demonstrate that their platform can successfully run at least one such solution."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "e2e.log"
+      notes: "Kueue v0.18.2 installed on a Hikube cluster at Kubernetes v1.35.6. TestGangScheduling passed both PositiveGangScheduling (job admitted as a unit) and NegativeGangScheduling (job over quota held with no pods partially scheduled)."
+    - id: cluster_autoscaling
+      description: "If the platform provides a cluster autoscaler or an equivalent mechanism, it must be able to scale up/down node groups containing specific accelerator types based on pending pods requesting those accelerators."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "autoscaling-demo.log"
+      notes: "Node pools are Cluster API MachineDeployments driven by cluster-autoscaler, with minReplicas/maxReplicas and the GPU model declared per pool. Demonstrated on an NVIDIA A100 80GB pool (0 to 1 nodes): the empty GPU node was removed by the autoscaler (pool 1 to 0); a pending pod requesting nvidia.com/gpu: 1 triggered 'Scale-up: setting group ... gpu-a100 size to 1' and ran nvidia-smi on the new node; after the pod was deleted the pool scaled back to 0. The upstream TestAcceleratorClusterAutoscaling requires a pool of at least two GPUs of the same model, which was not available in stock for this run."
+    - id: pod_autoscaling
+      description: "If the platform supports the HorizontalPodAutoscaler, it must function correctly for pods utilizing accelerators. This includes the ability to scale these Pods based on custom metrics relevant to AI/ML workloads."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "e2e.log"
+      notes: "TestHPAAutoscaling passed with accelerator pods (one nvidia.com/gpu each) scaled on the custom per-pod metric ai_conformance_hpa_queue_depth served through custom.metrics.k8s.io by prometheus-adapter: baseline held at 1 replica, scale-up to 2 replicas, scale-down to 1 replica."
+  observability:
+    - id: accelerator_metrics
+      description: "For supported accelerator types, the platform must allow for the installation and successful operation of at least one accelerator metrics solution that exposes fine-grained performance metrics via a standardized, machine-readable metrics endpoint. This must include a core set of metrics for per-accelerator utilization and memory usage. Additionally, other relevant metrics such as temperature, power draw, and interconnect bandwidth should be exposed if the underlying hardware or virtualization layer makes them available. The list of metrics should align with emerging standards, such as OpenTelemetry metrics, to ensure interoperability. The platform may provide a managed solution, but this is not required for conformance."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "e2e.log"
+      notes: "The GPU Operator addon deploys the NVIDIA DCGM exporter (service nvidia-dcgm-exporter, port 9400, Prometheus exposition format). TestAcceleratorPerformanceMetrics passed, including per-accelerator utilization, memory and optional metrics. The Monitoring Agents addon scrapes it into the tenant monitoring stack."
+    - id: ai_service_metrics
+      description: "Provide a monitoring system capable of discovering and collecting metrics from workloads that expose them in a standard format (e.g. Prometheus exposition format). This ensures easy integration for collecting key metrics from common AI frameworks and servers."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "e2e.log"
+      notes: "The Monitoring Agents addon deploys VMAgent, which discovers workloads through ServiceMonitor and PodMonitor resources and writes to the tenant VictoriaMetrics, queryable through a Prometheus-compatible API. TestAIServiceMetrics passed against that query API."
+  security:
+    - id: secure_accelerator_access
+      description: "Ensure that access to accelerators from within containers is properly isolated and mediated by the Kubernetes resource management framework (device plugin or DRA) and container runtime, preventing unauthorized access or interference between workloads."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "e2e.log"
+      notes: "GPU access is mediated by the NVIDIA device plugin with CDI injection. TestSecureAcceleratorAccess passed its positive, negative and multi-container isolation tests. Tenant worker nodes are separate KubeVirt VMs, so a GPU attached to one tenant's pool is not reachable from another tenant."
+  operator:
+    - id: robust_controller
+      description: "The platform must prove that at least one complex AI operator with a CRD (e.g., Ray, Kubeflow) can be installed and functions reliably. This includes verifying that the operator's pods run correctly, its webhooks are operational, and its custom resources can be reconciled."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "e2e.log"
+      notes: "Kubeflow Trainer 2.3.0 installed on a Hikube cluster at Kubernetes v1.35.6. TestRobustCRDControllerOperation passed: operator pods running, TrainJob CRD registered, validating webhook operational and rejecting an invalid TrainJob, and a valid TrainJob reconciled."

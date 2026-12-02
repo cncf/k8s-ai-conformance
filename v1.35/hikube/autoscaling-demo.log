@@ -1,0 +1,86 @@
+[2026-12-02T16:57:56Z] drain kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw
+node/kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw cordoned
+Warning: ignoring DaemonSet-managed Pods: cozy-cilium/cilium-envoy-fmbpp, cozy-cilium/cilium-jsd4c, cozy-csi/kubevirt-csi-node-2gq84, cozy-gpu-operator/gpu-feature-discovery-2q26x, cozy-gpu-operator/gpu-operator-node-feature-discovery-worker-mh5tz, cozy-gpu-operator/nvidia-dcgm-exporter-chb76, cozy-gpu-operator/nvidia-device-plugin-daemonset-sgs4f, cozy-gpu-operator/nvidia-mig-manager-z2v6d, cozy-gpu-operator/nvidia-operator-validator-bhrbn, cozy-monitoring/cozy-monitoring-agents-fluent-bit-k54qt, cozy-monitoring/cozy-monitoring-agents-prometheus-node-exporter-x77s7, kube-system/konnectivity-agent-bwmxg
+node/kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw drained
+[2026-12-02T16:58:11Z] drained
+[2026-12-02T16:58:18Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T16:58:39Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T16:59:00Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T16:59:20Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T16:59:41Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T17:00:02Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T17:00:23Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T17:00:43Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T17:01:04Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T17:01:25Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T17:01:45Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T17:02:06Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T17:02:27Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T17:02:48Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T17:03:08Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T17:03:29Z] gpu-a100 MD replicas(spec/status)=1/1 gpuNodes=1
+[2026-12-02T17:03:49Z] gpu-a100 MD replicas(spec/status)=0/1 gpuNodes=1
+[2026-12-02T17:04:10Z] gpu-a100 MD replicas(spec/status)=0/1 gpuNodes=1
+[2026-12-02T17:04:31Z] gpu-a100 MD replicas(spec/status)=0/0 gpuNodes=0
+I1202 17:03:29.890598       1 actuator.go:166] Scale-down: removing empty node "kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw"
+I1202 17:03:29.891012       1 actuator.go:286] Scale-down: waiting 5s before trying to delete nodes
+W1202 17:04:28.322207       1 clusterstate.go:657] Nodegroup is nil for kubevirt://kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw
+W1202 17:04:29.914672       1 static_autoscaler.go:821] No node group for node kubevirt://kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw, skipping
+[2026-12-02T17:04:44Z] create pending GPU pod (nvidia.com/gpu: 1)
+LAST SEEN   TYPE      REASON             OBJECT             MESSAGE
+16s         Warning   FailedScheduling   pod/gpu-scale-up   0/2 nodes are available: 2 Insufficient nvidia.com/gpu. no new claims to deallocate, preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+[2026-12-02T17:05:07Z] gpu-a100 MD=0/0 gpuNodes=0 pod=Pending
+[2026-12-02T17:05:28Z] gpu-a100 MD=0/0 gpuNodes=0 pod=Pending
+[2026-12-02T17:05:49Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:06:10Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:06:31Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:06:52Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:07:13Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:07:34Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:07:54Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:08:15Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:08:36Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:08:57Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:09:18Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:09:38Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:09:59Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:10:20Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:10:41Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:11:02Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:11:23Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:11:43Z] gpu-a100 MD=1/1 gpuNodes=0 pod=Pending
+[2026-12-02T17:12:04Z] gpu-a100 MD=1/1 gpuNodes=1 pod=Running
+30s         Warning   FailedScheduling    pod/gpu-scale-up   0/3 nodes are available: 3 Insufficient nvidia.com/gpu. no new claims to deallocate, preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+17s         Normal    Scheduled           pod/gpu-scale-up   Successfully assigned ai-conformance-autoscaling/gpu-scale-up to kubernetes-ai-conformance-gpu-a100-pr7x5-gw9ts
+16s         Normal    Pulling             pod/gpu-scale-up   Pulling image "nvcr.io/nvidia/cuda:12.6.3-base-ubuntu24.04"
+7s          Normal    Pulled              pod/gpu-scale-up   Successfully pulled image "nvcr.io/nvidia/cuda:12.6.3-base-ubuntu24.04" in 9.456s (9.456s including waiting). Image size: 91686737 bytes.
+6s          Normal    Created             pod/gpu-scale-up   Container created
+6s          Normal    Started             pod/gpu-scale-up   Container started
+GPU 0: NVIDIA A100 80GB PCIe (UUID: GPU-240168cf-4f57-8116-e17a-e73d4ea94cac)
+W1202 17:07:06.029568       1 clusterapi_controller.go:618] Machine "kubernetes-ai-conformance-gpu-a100-pr7x5-gw9ts" has no providerID
+W1202 17:07:35.447601       1 clusterapi_controller.go:618] Machine "kubernetes-ai-conformance-gpu-a100-pr7x5-gw9ts" has no providerID
+W1202 17:08:06.471084       1 clusterapi_controller.go:618] Machine "kubernetes-ai-conformance-gpu-a100-pr7x5-gw9ts" has no providerID
+W1202 17:08:37.492038       1 clusterapi_controller.go:618] Machine "kubernetes-ai-conformance-gpu-a100-pr7x5-gw9ts" has no providerID
+W1202 17:09:06.081337       1 clusterapi_controller.go:618] Machine "kubernetes-ai-conformance-gpu-a100-pr7x5-gw9ts" has no providerID
+W1202 17:09:08.514361       1 clusterapi_controller.go:618] Machine "kubernetes-ai-conformance-gpu-a100-pr7x5-gw9ts" has no providerID
+[2026-12-02T17:12:14Z] delete GPU pod
+I1202 17:05:34.766413       1 executor.go:166] Scale-up: setting group MachineDeployment/<tenant-namespace>/kubernetes-ai-conformance-gpu-a100 size to 1
+[2026-12-02T17:12:26Z] gpu-a100 MD=1/1 gpuNodes=1
+[2026-12-02T17:12:47Z] gpu-a100 MD=1/1 gpuNodes=1
+[2026-12-02T17:13:07Z] gpu-a100 MD=1/1 gpuNodes=1
+[2026-12-02T17:13:28Z] gpu-a100 MD=1/1 gpuNodes=1
+[2026-12-02T17:13:48Z] gpu-a100 MD=1/1 gpuNodes=1
+[2026-12-02T17:14:09Z] gpu-a100 MD=1/1 gpuNodes=1
+[2026-12-02T17:14:30Z] gpu-a100 MD=1/1 gpuNodes=1
+[2026-12-02T17:14:50Z] gpu-a100 MD=1/1 gpuNodes=1
+[2026-12-02T17:15:11Z] gpu-a100 MD=1/1 gpuNodes=1
+[2026-12-02T17:15:31Z] gpu-a100 MD=1/1 gpuNodes=1
+[2026-12-02T17:15:52Z] gpu-a100 MD=1/1 gpuNodes=1
+[2026-12-02T17:16:13Z] gpu-a100 MD=0/1 gpuNodes=1
+[2026-12-02T17:16:33Z] gpu-a100 MD=0/1 gpuNodes=1
+[2026-12-02T17:16:54Z] gpu-a100 MD=0/1 gpuNodes=1
+[2026-12-02T17:17:14Z] gpu-a100 MD=0/0 gpuNodes=0
+I1202 17:03:29.890598       1 actuator.go:166] Scale-down: removing empty node "kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw"
+I1202 17:03:29.891012       1 actuator.go:286] Scale-down: waiting 5s before trying to delete nodes
+I1202 17:15:55.032335       1 actuator.go:166] Scale-down: removing empty node "kubernetes-ai-conformance-gpu-a100-pr7x5-gw9ts"
+I1202 17:15:55.032651       1 actuator.go:286] Scale-down: waiting 5s before trying to delete nodes
