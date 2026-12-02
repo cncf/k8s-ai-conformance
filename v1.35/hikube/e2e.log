@@ -1,0 +1,144 @@
+=== RUN   TestAcceleratorPerformanceMetrics
+=== RUN   TestAcceleratorPerformanceMetrics/MetricsEndpointReachable
+    accelerator_metrics_test.go:92: PASS: Metrics endpoint cozy-gpu-operator/nvidia-dcgm-exporter returned 23 metric samples
+=== RUN   TestAcceleratorPerformanceMetrics/PerAcceleratorUtilizationMetric
+    accelerator_metrics_test.go:96: PASS: Found per-accelerator utilization metric(s): [DCGM_FI_DEV_GPU_UTIL] (1 samples)
+=== RUN   TestAcceleratorPerformanceMetrics/PerAcceleratorMemoryMetric
+    accelerator_metrics_test.go:100: PASS: Found per-accelerator memory metric(s): [DCGM_FI_DEV_FB_USED] (1 samples)
+=== RUN   TestAcceleratorPerformanceMetrics/OptionalMetrics
+    accelerator_metrics_test.go:104: PASS (SHOULD): Found per-accelerator temperature metric (2 samples)
+    accelerator_metrics_test.go:104: PASS (SHOULD): Found per-accelerator power metric (2 samples)
+    accelerator_metrics_test.go:104: PASS (SHOULD): Found per-accelerator interconnect bandwidth metric (2 samples)
+--- PASS: TestAcceleratorPerformanceMetrics (0.21s)
+    --- PASS: TestAcceleratorPerformanceMetrics/MetricsEndpointReachable (0.00s)
+    --- PASS: TestAcceleratorPerformanceMetrics/PerAcceleratorUtilizationMetric (0.00s)
+    --- PASS: TestAcceleratorPerformanceMetrics/PerAcceleratorMemoryMetric (0.00s)
+    --- PASS: TestAcceleratorPerformanceMetrics/OptionalMetrics (0.00s)
+=== RUN   TestSecureAcceleratorAccess
+    util_test.go:594: Checking environment: Found Ready node kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw with allocatable nvidia.com/gpu: 1
+    util_test.go:278: Secure accelerator access test running with allocation mode: device-plugin (accelerator node: kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw)
+=== RUN   TestSecureAcceleratorAccess/PositiveAccessTest
+    util_test.go:750: Waiting for Pod pos-pod to be running...
+    util_test.go:951: Waiting to see if Pod pos-pod/prober logs contain 'RESULT: ACCELERATOR_COUNT=1'...
+    util_test.go:967: PASS: prober sees exactly 1 accelerator device(s).
+=== RUN   TestSecureAcceleratorAccess/NegativeIsolationTest
+    util_test.go:750: Waiting for Pod neg-pod to be running...
+    util_test.go:951: Waiting to see if Pod neg-pod/prober logs contain 'RESULT: ACCELERATOR_COUNT=0'...
+    util_test.go:967: PASS: prober sees exactly 0 accelerator device(s).
+=== RUN   TestSecureAcceleratorAccess/MultiContainerIsolationTest
+    util_test.go:750: Waiting for Pod multi-container-pod to be running...
+    util_test.go:951: Waiting to see if Pod multi-container-pod/authorized logs contain 'RESULT: ACCELERATOR_COUNT=1'...
+    util_test.go:967: PASS: authorized sees exactly 1 accelerator device(s).
+    util_test.go:951: Waiting to see if Pod multi-container-pod/unauthorized logs contain 'RESULT: ACCELERATOR_COUNT=0'...
+    util_test.go:967: PASS: unauthorized sees exactly 0 accelerator device(s).
+=== NAME  TestSecureAcceleratorAccess
+    ai_conformance_test.go:28: Cleaning up namespace ai-conformance-g22pw...
+--- PASS: TestSecureAcceleratorAccess (123.34s)
+    --- PASS: TestSecureAcceleratorAccess/PositiveAccessTest (41.63s)
+    --- PASS: TestSecureAcceleratorAccess/NegativeIsolationTest (35.58s)
+    --- PASS: TestSecureAcceleratorAccess/MultiContainerIsolationTest (37.73s)
+=== RUN   TestAcceleratorDriverRuntimeManagement
+    util_test.go:594: Checking environment: Found Ready node kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw with allocatable nvidia.com/gpu: 1
+    driver_runtime_management_test.go:172: Accelerator driver & runtime management test running with allocation mode: device-plugin
+    util_test.go:750: Waiting for Pod driver-runtime-probe-pod to be running...
+=== RUN   TestAcceleratorDriverRuntimeManagement/VerifiableMechanismExposed
+    driver_runtime_management_test.go:202: PASS: node kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw advertises driver version "595.71.05" via node-metadata [nvidia.com/cuda.driver-version.full]
+=== RUN   TestAcceleratorDriverRuntimeManagement/DriverAndRuntimeCompatibility
+    driver_runtime_management_test.go:215: PASS: container runtime configuration and accelerator driver verified on node kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw (observed driver=595.71.05; advertised via node-metadata: "595.71.05")
+=== NAME  TestAcceleratorDriverRuntimeManagement
+    driver_runtime_management_test.go:176: Cleaning up namespace ai-conformance-driver-runtime-hlmtx...
+--- PASS: TestAcceleratorDriverRuntimeManagement (49.97s)
+    --- PASS: TestAcceleratorDriverRuntimeManagement/VerifiableMechanismExposed (0.17s)
+    --- PASS: TestAcceleratorDriverRuntimeManagement/DriverAndRuntimeCompatibility (0.07s)
+PASS
+=== RUN   TestHPAAutoscaling
+    util_test.go:594: Checking environment: Found Ready node kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw with allocatable nvidia.com/gpu: 2
+    hpa_autoscaling_test.go:144: HPA autoscaling test running with allocation mode device-plugin, metric "ai_conformance_hpa_queue_depth" (custom.metrics.k8s.io/v1beta1), maxReplicas 2
+    hpa_autoscaling_test.go:901: Waiting for the baseline accelerator Pod to become Ready...
+    hpa_autoscaling_test.go:915: Waiting for the custom metrics API to report 1 for [hpa-workload-5594445c67-54gqp]...
+    hpa_autoscaling_test.go:930: Negative control: the HPA must stay at 1 replica for 1m0s while the metric is below target...
+    hpa_autoscaling_test.go:937: PASS: Baseline established with Pod [hpa-workload-5594445c67-54gqp]
+    hpa_autoscaling_test.go:945: Raising the custom metric to 100 (target 10)...
+    hpa_autoscaling_test.go:959: HPA set the Deployment to 2 replicas; waiting for the new accelerator Pods...
+    hpa_autoscaling_test.go:987: PASS: HPA scaled up to 2 replicas; Pods [hpa-workload-5594445c67-54gqp hpa-workload-5594445c67-n6cnx] are Running and Ready
+    hpa_autoscaling_test.go:1004: Lowering the custom metric to 2 (target 10)...
+    hpa_autoscaling_test.go:1013: Waiting up to 10m0s for the HPA to scale down after its 1m0s stabilization window...
+    hpa_autoscaling_test.go:1022: PASS: HPA scaled down to 1 replica ([hpa-workload-5594445c67-54gqp]), observed 2m36s after the metric was lowered (scale-down stabilization window 1m0s)
+    hpa_autoscaling_test.go:148: Cleaning up namespace hpa-autoscaling-xzv2n...
+--- PASS: TestHPAAutoscaling (434.04s)
+PASS
+=== RUN   TestRobustCRDControllerOperation
+=== RUN   TestRobustCRDControllerOperation/OperatorPodsRunning
+    crd_controller_test.go:136: Verifying operator pods are Ready in namespace kubeflow-system (selector: app.kubernetes.io/name=kubeflow-trainer)...
+    crd_controller_test.go:136: PASS: 1 operator pod(s) are Ready in namespace kubeflow-system
+=== RUN   TestRobustCRDControllerOperation/CRDRegistered
+    crd_controller_test.go:140: Verifying CRD trainjobs.trainer.kubeflow.org is registered and Established...
+    crd_controller_test.go:140: PASS: CRD trainjobs.trainer.kubeflow.org is registered and Established
+=== RUN   TestRobustCRDControllerOperation/WebhookOperational
+    crd_controller_test.go:144: Verifying ValidatingWebhookConfiguration validator.trainer.kubeflow.org exists...
+    crd_controller_test.go:144:   Webhook: validator.clustertrainingruntime.trainer.kubeflow.org (rules: 1, caBundle: 1208 bytes)
+    crd_controller_test.go:144:   Webhook: validator.trainingruntime.trainer.kubeflow.org (rules: 1, caBundle: 1208 bytes)
+    crd_controller_test.go:144:   Webhook: validator.trainjob.trainer.kubeflow.org (rules: 1, caBundle: 1208 bytes)
+    crd_controller_test.go:144: PASS: ValidatingWebhookConfiguration validator.trainer.kubeflow.org exists with 3 webhook(s)
+=== RUN   TestRobustCRDControllerOperation/WebhookRejectsInvalidCR
+    crd_controller_test.go:148: Submitting invalid CR to verify webhook rejection...
+    crd_controller_test.go:148: PASS: Webhook correctly rejected invalid CR: admission webhook "validator.trainjob.trainer.kubeflow.org" denied the request: spec.RuntimeRef: Invalid value: {"name":"does-not-exist-runtime","apiGroup":"trainer.kubeflow.org","kind":"ClusterTrainingRuntime"}: ClusterTrainingRuntime.trainer.kubeflow.org "does-not-exist-runtime" not found: specified clusterTrainingRuntime must be created before the TrainJob is created
+=== RUN   TestRobustCRDControllerOperation/ControllerReconcilesCR
+    crd_controller_test.go:152: Verifying runtime torch-distributed exists...
+    crd_controller_test.go:152: Creating valid CR valid-cr...
+    crd_controller_test.go:152: Waiting for controller to reconcile CR valid-cr...
+    crd_controller_test.go:388:   CR condition: type=Complete, status=True, reason=AllJobsCompleted
+    crd_controller_test.go:152: PASS: Controller reconciled CR valid-cr
+    crd_controller_test.go:305: Cleaning up CR valid-cr...
+=== NAME  TestRobustCRDControllerOperation
+    crd_controller_test.go:130: Cleaning up namespace crd-controller-2qv9m...
+--- PASS: TestRobustCRDControllerOperation (114.22s)
+    --- PASS: TestRobustCRDControllerOperation/OperatorPodsRunning (0.06s)
+    --- PASS: TestRobustCRDControllerOperation/CRDRegistered (0.23s)
+    --- PASS: TestRobustCRDControllerOperation/WebhookOperational (0.05s)
+    --- PASS: TestRobustCRDControllerOperation/WebhookRejectsInvalidCR (0.22s)
+    --- PASS: TestRobustCRDControllerOperation/ControllerReconcilesCR (105.31s)
+=== RUN   TestGangScheduling
+=== RUN   TestGangScheduling/PositiveGangScheduling
+    gang_scheduling_test.go:71: Creating positive test job pos-job...
+    gang_scheduling_test.go:158: Waiting for positive job pos-job to complete...
+    gang_scheduling_test.go:180: Verifying scheduling evidence for completed job pos-job...
+    gang_scheduling_test.go:215:   Pod pos-job-8shqh: schedulerName=default-scheduler, nodeName=kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw, phase=Succeeded
+    gang_scheduling_test.go:215:   Pod pos-job-gft6p: schedulerName=default-scheduler, nodeName=kubernetes-ai-conformance-gpu-a100-pr7x5-tdphw, phase=Succeeded
+    gang_scheduling_test.go:219: Positive job pos-job completed with 2 pods verified
+=== RUN   TestGangScheduling/NegativeGangScheduling
+    gang_scheduling_test.go:92: Creating negative test job neg-job...
+    gang_scheduling_test.go:225: Verifying negative job neg-job remains suspended or pending without partial pods for 30s...
+    gang_scheduling_test.go:257: Negative job neg-job successfully remained suspended or pending with 0 bound pods throughout the 30s verification window.
+--- PASS: TestGangScheduling (46.61s)
+    --- PASS: TestGangScheduling/PositiveGangScheduling (16.41s)
+    --- PASS: TestGangScheduling/NegativeGangScheduling (30.20s)
+=== RUN   TestGatewayAPIInference
+    gateway_api_inference_test.go:104: Using GatewayClass cilium from -gateway-api-class
+    gateway_api_inference_test.go:128: Deploying two inference backends...
+    gateway_api_inference_test.go:137: Creating the Gateway and HTTPRoute...
+    gateway_api_inference_test.go:167: Waiting up to 10m0s for the Gateway to be Programmed, the HTTPRoute Accepted and traffic routed...
+    gateway_api_inference_test.go:176: Gateway address: <gateway-address>
+    gateway_api_inference_test.go:178: Sending header-matched and weighted traffic through the Gateway...
+    gateway_api_inference_test.go:188: Header-matched requests: map[model-v1:0 model-v2:20 other:0]
+    gateway_api_inference_test.go:196: Weighted traffic split 70/30 within 5%: [map[model-v1:354 model-v2:146 other:0]]
+    gateway_api_inference_test.go:123: Cleaning up namespace gateway-api-z42f4...
+--- PASS: TestGatewayAPIInference (66.06s)
+PASS
+=== RUN   TestAIServiceMetrics
+    ai_service_metrics_test.go:133: Deploying metrics workload ai-service-metrics-kjtvm/ai-metrics-stub (run ID 8fxxk5xwv6)...
+    ai_service_metrics_test.go:136: Configuring the monitoring system to scrape the workload...
+    ai_service_metrics_test.go:137: Created scrape configuration ServiceMonitor ai-service-metrics-kjtvm/ai-metrics-stub
+    ai_service_metrics_test.go:150: Waiting up to 5m0s for the monitoring system to collect the workload's metrics...
+    ai_service_metrics_test.go:155:   request count: collected (baseline 0)
+    ai_service_metrics_test.go:155:   request latency histogram count: collected (baseline 0)
+    ai_service_metrics_test.go:155:   queue depth gauge: collected (baseline 0)
+    ai_service_metrics_test.go:157: Sending 10 inference requests...
+    ai_service_metrics_test.go:160: Waiting up to 5m0s for the collected request counts to increase by 10...
+    ai_service_metrics_test.go:165:   request count: ok (10 = baseline 0 + 10)
+    ai_service_metrics_test.go:165:   request latency histogram count: ok (10 = baseline 0 + 10)
+    ai_service_metrics_test.go:165:   queue depth gauge: ok (0)
+    ai_service_metrics_test.go:166: The monitoring system collected the workload's request count, latency and queue depth metrics
+    ai_service_metrics_test.go:128: Cleaning up namespace ai-service-metrics-kjtvm...
+--- PASS: TestAIServiceMetrics (143.38s)
+PASS
