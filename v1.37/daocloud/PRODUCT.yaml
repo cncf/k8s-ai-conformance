@@ -1,0 +1,151 @@
+# Kubernetes AI Conformance Checklist - v1.37
+
+metadata:
+  kubernetesVersion: "v1.37"
+  platformName: "DaoCloud Enterprise"
+  platformVersion: "v5.0"
+  vendorName: "DaoCloud"
+  websiteUrl: "https://docs.daocloud.io/"
+  documentationUrl: "https://docs.daocloud.io/en/dce/"
+  productLogoUrl: "https://raw.githubusercontent.com/cncf/landscape/master/hosted_logos/daocloud.svg"
+  description: "Daocloud helps you provide a reliable and consistent basic support environment to meet the high SLA requirements of enterprise critical applications."
+  contactEmailAddress: "panyintian.fu@daocloud.io"
+  k8sConformanceUrl: "https://github.com/cncf/k8s-conformance/tree/master/v1.37/daocloud"
+
+spec:
+  accelerators:
+    - id: driver_runtime_management
+      description: "Provide a verifiable mechanism for ensuring that compatible accelerator drivers and corresponding container runtime configurations are correctly installed and maintained on nodes with accelerators. Once the accelerator supports exposing driver and runtime version information as part of DRA, then the platform should use the DRA mechanism for verification."
+      level: SHOULD
+      status: "Implemented"
+      evidence:
+        - "https://docs.daocloud.io/en/kpanda/user-guide/gpu/nvidia/install_nvidia_driver_of_operator/"
+        - "https://docs.daocloud.io/en/kpanda/user-guide/gpu/nvidia/"
+        - "https://docs.nvidia.com/dgx-cloud/lepton/compute/bring-your-own-kubernetes/prepare-cluster/#5-install-gpu-operator"
+      notes: "DCE uses NVIDIA GPU Operator to install and maintain the NVIDIA driver and configure the container runtime on GPU worker nodes. The operator validator checks the driver, container toolkit and CUDA. This assessment relies on the documented mechanism. The submitted run did not validate a physical GPU driver."
+    - id: gpu_sharing
+      description: "For accelerators that support static GPU sharing, provide well-defined mechanisms for at least one GPU sharing strategy to improve utilization for workloads that do not require a full dedicated GPU. If hardware-level partitioning is supported, then these fractional GPU resources should be exposed as schedulable resources. If software-based sharing (e.g. time-slicing) is supported, then oversubscription of GPUs should be allowed. Forward-looking: Once the accelerator supports static GPU sharing as part of DRA, the platform should expose the DRA mechanism to allow users to leverage static GPU sharing. Once the accelerator supports dynamic GPU sharing as part of DRA and the partitionable devices feature is GA, the platform should expose the DRA mechanism to allow users to leverage dynamic GPU sharing."
+      level: SHOULD
+      status: "Implemented"
+      evidence:
+        - "https://docs.daocloud.io/en/kpanda/user-guide/gpu/nvidia/mig/"
+        - "https://docs.daocloud.io/en/kpanda/user-guide/gpu/nvidia/"
+        - "https://docs.daocloud.io/en/kpanda/user-guide/gpu/nvidia/mig/mig_usage/"
+      notes: "DCE supports static GPU sharing through NVIDIA Multi-Instance GPU (MIG). The device plugin advertises individual MIG partitions as schedulable resources. Pods can request a partition by profile, such as nvidia.com/mig-4g.20gb."
+    - id: virtualized_accelerator
+      description: "For accelerators that support virtualized accelerator technologies (e.g. vGPU), provide well-defined mechanisms for these to be exposed and managed, maintaining consistency with physical fractional GPUs. Forward-looking: Once the accelerator supports virtualized accelerator technologies as part of DRA, then the platform should use the DRA mechanism."
+      level: SHOULD
+      status: "Implemented"
+      evidence:
+        - "https://docs.daocloud.io/en/kpanda/best-practice/hami-enterprise-installation/#prerequisites"
+        - "https://docs.daocloud.io/en/kpanda/user-guide/gpu/nvidia/vgpu/vgpu_user/"
+      notes: "DCE integrates HAMi to expose NVIDIA vGPUs as schedulable Kubernetes resources. Workloads request vGPU count, memory and compute through container resource limits. The documented deployment uses the HAMi device plugin."
+  networking:
+    - id: ai_inference
+      description: "Support the Kubernetes Gateway API with an implementation for advanced traffic management for inference services, which enables capabilities like weighted traffic splitting, header-based routing (for OpenAI protocol headers), and optional integration with service meshes."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/daocloud/results.json#TestGatewayAPIInference"
+        - "file://v1.37/daocloud/junit.xml#TestGatewayAPIInference"
+        - "file://v1.37/daocloud/e2e.log"
+      notes: "Gateway API v1.6.3 and agentgateway v1.7.0 routed all 20 header-matched requests to model-v2. The 70/30 weighted route sent 363 of 500 requests to model-v1 and 137 to model-v2."
+    - id: advanced_inference_ingress
+      description: "Support an implementation of the Gateway API Inference Extension (GAIE), which can route requests to models hosted on Kubernetes. The implementation supports serving LLMs and making advanced routing decisions (e.g., K/V cache-aware routing) based on metrics and capabilities advertised by the underlying model serving platform."
+      level: SHOULD
+      status: "Implemented"
+      evidence:
+        - "https://docs.daocloud.io/en/inferx/best-practice/enable-istio-gaie-with-mspider/"
+        - "https://docs.daocloud.io/en/inferx/model-services/custom/"
+      notes: "Product documentation shows how to enable the Gateway API Inference Extension in mspider-managed Istio. The InferX llm-d EndpointPicker configuration refreshes endpoint metrics and uses queue scores to choose an endpoint."
+    - id: high_performance_networking
+      description: "If high performance pod-to-pod communication is needed, then provide well-defined mechanisms for these specialized network resources to be managed and exposed such that their characteristics should be discoverable to enable informed scheduling or workload configuration and to enable pods to attach to multiple network interfaces. Platforms should use DRA as the mechanism to manage and expose these specialized network resources (e.g., DRANET)."
+      level: SHOULD
+      status: "Implemented"
+      evidence:
+        - "https://docs.daocloud.io/en/network/modules/spiderpool/install/rdmapara/"
+        - "https://docs.daocloud.io/en/network/config/userdma/"
+        - "https://docs.daocloud.io/en/community/spiderpool/"
+      notes: "DCE supports shared RoCE adapters with Macvlan or IPVLAN and isolated virtual functions with SR-IOV and RDMA CNI. Spiderpool device plugins advertise named RDMA resources and their allocatable capacity. Multus attaches additional interfaces to Pods. This submission covers the device-plugin workflow. DRANET allocation through DRA was not verified."
+    - id: disaggregated_inference
+      description: "Support the deployment and operation of disaggregated inference architectures. To be conformant, the platform should demonstrate that it can successfully install and run a disaggregated inference solution (e.g., vLLM, SGLang, llm-d, or Dynamo, with separate instances for distinct phases like prefill and decode). Disaggregated serving splits phases such as prefill and decode into separately scalable components so each phase can match different compute/memory/network needs, improving GPU utilization and tail latency while enabling higher throughput under mixed and bursty LLM workloads."
+      level: SHOULD
+      status: "Implemented"
+      evidence:
+        - "https://docs.daocloud.io/en/inferx/best-practice/llm-d-pd-glm/"
+      notes: "The InferX deployment guide configures separate llm-d prefill and decode roles with independent replica settings and describes how to verify the deployed model through its inference endpoint."
+  schedulingOrchestration:
+    - id: gang_scheduling
+      description: "The platform must allow for the installation and successful operation of at least one gang scheduling solution that ensures all-or-nothing scheduling for distributed AI workloads (e.g. Kueue, Volcano, etc.) To be conformant, the vendor must demonstrate that their platform can successfully run at least one such solution."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/daocloud/results.json#TestGangScheduling"
+        - "file://v1.37/daocloud/junit.xml#TestGangScheduling"
+        - "file://v1.37/daocloud/e2e.log"
+      notes: "Kueue v0.18.2 admitted the two-Pod job. The job requesting 1,000 parallel Pods had zero bound Pods throughout the 30-second negative test."
+    - id: cluster_autoscaling
+      description: "If the platform provides a cluster autoscaler or an equivalent mechanism, it must be able to scale up/down node groups containing specific accelerator types based on pending pods requesting those accelerators."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "https://docs.daocloud.io/en/native/knowledge/karpenter/"
+      notes: "DCE provides a preview Kubean/Karpenter integration on AWS. Karpenter provisions EC2 workers for pending Pods requesting nvidia.com/gpu and consolidates the GPU NodePool when capacity is no longer needed. TestAcceleratorClusterAutoscaling was skipped on the fixed-node test cluster."
+    - id: pod_autoscaling
+      description: "If the platform supports the HorizontalPodAutoscaler, it must function correctly for pods utilizing accelerators. This includes the ability to scale these Pods based on custom metrics relevant to AI/ML workloads."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/daocloud/results.json#TestHPAAutoscaling"
+        - "file://v1.37/daocloud/junit.xml#TestHPAAutoscaling"
+        - "file://v1.37/daocloud/e2e.log"
+        - "https://docs.daocloud.io/en/kpanda/user-guide/scale/custom-hpa/"
+      notes: "The HPA kept one replica while the per-Pod queue depth was below target. When the test raised the metric to 100, both Pods requesting nvidia.com/gpu became Ready. The HPA returned to one replica 2 minutes 15 seconds after the metric fell to 2."
+  observability:
+    - id: accelerator_metrics
+      description: "For supported accelerator types, the platform must allow for the installation and successful operation of at least one accelerator metrics solution that exposes fine-grained performance metrics via a standardized, machine-readable metrics endpoint. This must include a core set of metrics for per-accelerator utilization and memory usage. Additionally, other relevant metrics such as temperature, power draw, and interconnect bandwidth should be exposed if the underlying hardware or virtualization layer makes they available. The list of metrics should align with emerging standards, such as OpenTelemetry metrics, to ensure interoperability. The platform may provide a managed solution, but this is not required for conformance."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/daocloud/results.json#TestAcceleratorPerformanceMetrics"
+        - "file://v1.37/daocloud/junit.xml#TestAcceleratorPerformanceMetrics"
+        - "file://v1.37/daocloud/e2e.log"
+        - "https://docs.daocloud.io/en/kpanda/user-guide/gpu/nvidia/gpu-monitoring-alarm/gpu-metrics/"
+        - "https://docs.daocloud.io/en/kpanda/user-guide/gpu/nvidia/gpu-monitoring-alarm/gpu-alarm/"
+      notes: "The upstream test read two per-device utilization samples (DCGM_FI_DEV_GPU_UTIL) and two framebuffer memory samples (DCGM_FI_DEV_FB_USED) through the Kubernetes Service proxy. The endpoint exposed no samples for the optional temperature, power or interconnect bandwidth checks."
+    - id: ai_service_metrics
+      description: "Provide a monitoring system capable of discovering and collecting metrics from workloads that expose them in a standard format (e.g. Prometheus exposition format). This ensures easy integration for collecting key metrics from common AI frameworks and servers."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/daocloud/results.json#TestAIServiceMetrics"
+        - "file://v1.37/daocloud/junit.xml#TestAIServiceMetrics"
+        - "file://v1.37/daocloud/e2e.log"
+      notes: "Prometheus v3.16.0 collected the inference workload metrics. After ten requests the request counter and latency histogram count both rose from zero to ten, and the queue-depth gauge was zero."
+  security:
+    - id: secure_accelerator_access
+      description: "Ensure that access to accelerators from within containers is properly isolated and mediated by the Kubernetes resource management framework (device plugin or DRA) and container runtime, preventing unauthorized access or interference between workloads."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/daocloud/results.json#TestSecureAcceleratorAccess"
+        - "file://v1.37/daocloud/junit.xml#TestSecureAcceleratorAccess"
+        - "file://v1.37/daocloud/e2e.log"
+        - "https://docs.daocloud.io/en/kpanda/user-guide/gpu/nvidia/full_gpu_userguide/"
+      notes: "The requesting container saw one device. A Pod on the same node with no request saw zero. In a two-container Pod, the requesting container saw one device and its sibling saw zero."
+    - id: workload_sandboxing
+      description: "Provide a mechanism to run workloads in a sandbox that provides strong isolation from the host node kernel. This is crucial for AI agent use cases that may execute untrusted code. The sandbox should isolate the workload's process, memory, filesystem, and network access from the host node and other co-located pods."
+      level: SHOULD
+      status: ""
+      evidence: []
+      notes: "TestWorkloadSandboxing recorded SKIP because the test cluster had no sandboxed RuntimeClass. The test did not exercise workload isolation."
+  operator:
+    - id: robust_controller
+      description: "The platform must prove that at least one complex AI operator with a CRD (e.g., Ray, Kubeflow) can be installed and functions reliably. This includes verifying that the operator's pods run correctly, its webhooks are operational, and its custom resources can be reconciled."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/daocloud/results.json#TestRobustCRDControllerOperation"
+        - "file://v1.37/daocloud/junit.xml#TestRobustCRDControllerOperation"
+        - "file://v1.37/daocloud/e2e.log"
+      notes: "Kubeflow Trainer v2.3.0 and JobSet v0.12.0 passed all five subtests. The admission webhook rejected an invalid TrainJob, and a valid TrainJob on the ai-v137-cpu-training runtime reached Complete=True with reason AllJobsCompleted."

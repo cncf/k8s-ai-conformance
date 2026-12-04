@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="22" failures="0" errors="0" time="585.789555">
+	<testsuite tests="22" failures="0" skipped="1" time="585.790000" name="github.com/kubernetes-sigs/ai-conformance/test" timestamp="2026-12-04T15:56:26+08:00">
+		<properties>
+			<property name="go.version" value="go1.26.4 windows/amd64"></property>
+		</properties>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorClusterAutoscaling" time="0.000000">
+			<skipped message="=== RUN   TestAcceleratorClusterAutoscaling&#xA;    cluster_autoscaling_test.go:70: cluster autoscaling test is not configured; if the platform has no cluster autoscaler, mark cluster_autoscaling N/A, otherwise set -autoscaler-node-pool-label=&lt;key&gt;=&lt;value&gt;&#xA;--- SKIP: TestAcceleratorClusterAutoscaling (0.00s)&#xA;"></skipped>
+		</testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorPerformanceMetrics/MetricsEndpointReachable" time="0.000000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorPerformanceMetrics/PerAcceleratorUtilizationMetric" time="0.000000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorPerformanceMetrics/PerAcceleratorMemoryMetric" time="0.000000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorPerformanceMetrics/OptionalMetrics" time="0.000000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorPerformanceMetrics" time="0.030000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestSecureAcceleratorAccess/PositiveAccessTest" time="35.240000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestSecureAcceleratorAccess/NegativeIsolationTest" time="35.070000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestSecureAcceleratorAccess/MultiContainerIsolationTest" time="35.080000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestSecureAcceleratorAccess" time="111.460000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAIServiceMetrics" time="69.020000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestRobustCRDControllerOperation/OperatorPodsRunning" time="0.010000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestRobustCRDControllerOperation/CRDRegistered" time="0.040000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestRobustCRDControllerOperation/WebhookOperational" time="0.010000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestRobustCRDControllerOperation/WebhookRejectsInvalidCR" time="0.020000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestRobustCRDControllerOperation/ControllerReconcilesCR" time="5.040000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestRobustCRDControllerOperation" time="11.160000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestGangScheduling/PositiveGangScheduling" time="16.090000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestGangScheduling/NegativeGangScheduling" time="30.050000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestGangScheduling" time="46.140000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestGatewayAPIInference" time="56.230000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestHPAAutoscaling" time="291.720000"></testcase>
+	</testsuite>
+</testsuites>
