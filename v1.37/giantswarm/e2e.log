@@ -1,0 +1,1231 @@
+go: downloading gotest.tools/gotestsum v1.13.0
+go: downloading gotest.tools v2.2.0+incompatible
+go: downloading github.com/dnephin/pflag v1.0.7
+go: downloading golang.org/x/tools v0.36.0
+go: downloading github.com/fatih/color v1.18.0
+go: downloading github.com/google/shlex v0.0.0-20191202100458-e7afc7fbc510
+go: downloading github.com/bitfield/gotestdox v0.2.2
+go: downloading golang.org/x/sync v0.17.0
+go: downloading golang.org/x/term v0.35.0
+go: downloading github.com/fsnotify/fsnotify v1.9.0
+go: downloading golang.org/x/sys v0.36.0
+go: downloading github.com/mattn/go-colorable v0.1.13
+go: downloading github.com/mattn/go-isatty v0.0.20
+go: downloading golang.org/x/text v0.17.0
+go: downloading golang.org/x/mod v0.27.0
+go: downloading k8s.io/api v0.35.2
+go: downloading k8s.io/apimachinery v0.35.2
+go: downloading k8s.io/client-go v0.35.2
+go: downloading k8s.io/component-helpers v0.35.2
+go: downloading k8s.io/klog/v2 v2.130.1
+go: downloading sigs.k8s.io/randfill v1.0.0
+go: downloading k8s.io/kube-openapi v0.0.0-20250910181357-589584f1c912
+go: downloading sigs.k8s.io/structured-merge-diff/v6 v6.3.0
+go: downloading golang.org/x/net v0.47.0
+go: downloading k8s.io/utils v0.0.0-20251002143259-bc988d571ff4
+go: downloading gopkg.in/inf.v0 v0.9.1
+go: downloading sigs.k8s.io/yaml v1.6.0
+go: downloading github.com/google/gnostic-models v0.7.0
+go: downloading google.golang.org/protobuf v1.36.8
+go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+go: downloading gopkg.in/evanphx/json-patch.v4 v4.13.0
+go: downloading github.com/spf13/pflag v1.0.9
+go: downloading golang.org/x/term v0.37.0
+go: downloading sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730
+go: downloading github.com/go-logr/logr v1.4.3
+go: downloading github.com/json-iterator/go v1.1.12
+go: downloading go.yaml.in/yaml/v2 v2.4.3
+go: downloading go.yaml.in/yaml/v3 v3.0.4
+go: downloading golang.org/x/time v0.9.0
+go: downloading github.com/fxamacker/cbor/v2 v2.9.0
+go: downloading golang.org/x/oauth2 v0.30.0
+go: downloading golang.org/x/sys v0.38.0
+go: downloading github.com/google/uuid v1.6.0
+go: downloading github.com/go-openapi/swag v0.23.0
+go: downloading github.com/go-openapi/jsonreference v0.20.2
+go: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd
+go: downloading github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee
+go: downloading github.com/davecgh/go-spew v1.1.1
+go: downloading github.com/x448/float16 v0.8.4
+go: downloading golang.org/x/text v0.31.0
+go: downloading github.com/emicklei/go-restful/v3 v3.12.2
+go: downloading github.com/go-openapi/jsonpointer v0.21.0
+go: downloading github.com/mailru/easyjson v0.7.7
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading github.com/josharian/intern v1.0.0
+=== RUN   TestAcceleratorPerformanceMetrics
+=== RUN   TestAcceleratorPerformanceMetrics/MetricsEndpointReachable
+    accelerator_metrics_test.go:92: PASS: Metrics endpoint kube-system/nvidia-dcgm-exporter returned 23 metric samples
+--- PASS: TestAcceleratorPerformanceMetrics/MetricsEndpointReachable (0.00s)
+=== RUN   TestAcceleratorPerformanceMetrics/PerAcceleratorUtilizationMetric
+    accelerator_metrics_test.go:96: PASS: Found per-accelerator utilization metric(s): [DCGM_FI_DEV_GPU_UTIL_RATIO] (1 samples)
+--- PASS: TestAcceleratorPerformanceMetrics/PerAcceleratorUtilizationMetric (0.00s)
+=== RUN   TestAcceleratorPerformanceMetrics/PerAcceleratorMemoryMetric
+    accelerator_metrics_test.go:100: PASS: Found per-accelerator memory metric(s): [DCGM_FI_DEV_FB_USED_BYTES] (1 samples)
+--- PASS: TestAcceleratorPerformanceMetrics/PerAcceleratorMemoryMetric (0.00s)
+=== RUN   TestAcceleratorPerformanceMetrics/OptionalMetrics
+    accelerator_metrics_test.go:104: PASS (SHOULD): Found per-accelerator temperature metric (1 samples)
+    accelerator_metrics_test.go:104: PASS (SHOULD): Found per-accelerator power metric (2 samples)
+    accelerator_metrics_test.go:104: PASS (SHOULD): Found per-accelerator interconnect bandwidth metric (2 samples)
+--- PASS: TestAcceleratorPerformanceMetrics/OptionalMetrics (0.00s)
+--- PASS: TestAcceleratorPerformanceMetrics (0.19s)
+=== RUN   TestParsePrometheusText
+--- PASS: TestParsePrometheusText (0.00s)
+=== RUN   TestSplitLabelPairs
+=== RUN   TestSplitLabelPairs/gpu="0",UUID="GPU-abc"
+--- PASS: TestSplitLabelPairs/gpu="0",UUID="GPU-abc" (0.00s)
+=== RUN   TestSplitLabelPairs/gpu="0"
+--- PASS: TestSplitLabelPairs/gpu="0" (0.00s)
+=== RUN   TestSplitLabelPairs/key="value,with,commas",other="val"
+--- PASS: TestSplitLabelPairs/key="value,with,commas",other="val" (0.00s)
+=== RUN   TestSplitLabelPairs/#00
+--- PASS: TestSplitLabelPairs/#00 (0.00s)
+--- PASS: TestSplitLabelPairs (0.00s)
+=== RUN   TestHasDeviceLabel
+=== RUN   TestHasDeviceLabel/DCGM_metric_with_gpu_and_UUID_labels
+--- PASS: TestHasDeviceLabel/DCGM_metric_with_gpu_and_UUID_labels (0.00s)
+=== RUN   TestHasDeviceLabel/go_runtime_metric_with_no_device_label
+--- PASS: TestHasDeviceLabel/go_runtime_metric_with_no_device_label (0.00s)
+=== RUN   TestHasDeviceLabel/node_metric_with_non-device_labels
+--- PASS: TestHasDeviceLabel/node_metric_with_non-device_labels (0.00s)
+--- PASS: TestHasDeviceLabel (0.00s)
+=== RUN   TestParsePrometheusLineValues
+=== RUN   TestParsePrometheusLineValues/valid_integer_value
+--- PASS: TestParsePrometheusLineValues/valid_integer_value (0.00s)
+=== RUN   TestParsePrometheusLineValues/valid_float_value
+--- PASS: TestParsePrometheusLineValues/valid_float_value (0.00s)
+=== RUN   TestParsePrometheusLineValues/value_with_timestamp_accepted
+--- PASS: TestParsePrometheusLineValues/value_with_timestamp_accepted (0.00s)
+=== RUN   TestParsePrometheusLineValues/NaN_value_rejected
+--- PASS: TestParsePrometheusLineValues/NaN_value_rejected (0.00s)
+=== RUN   TestParsePrometheusLineValues/missing_value_rejected
+--- PASS: TestParsePrometheusLineValues/missing_value_rejected (0.00s)
+=== RUN   TestParsePrometheusLineValues/no_labels_missing_value_rejected
+--- PASS: TestParsePrometheusLineValues/no_labels_missing_value_rejected (0.00s)
+=== RUN   TestParsePrometheusLineValues/malformed_value_rejected
+--- PASS: TestParsePrometheusLineValues/malformed_value_rejected (0.00s)
+--- PASS: TestParsePrometheusLineValues (0.00s)
+=== RUN   TestFindPerAcceleratorMetrics
+=== RUN   TestFindPerAcceleratorMetrics/auto-detect_utilization_by_pattern
+--- PASS: TestFindPerAcceleratorMetrics/auto-detect_utilization_by_pattern (0.00s)
+=== RUN   TestFindPerAcceleratorMetrics/auto-detect_memory_by_pattern
+--- PASS: TestFindPerAcceleratorMetrics/auto-detect_memory_by_pattern (0.00s)
+=== RUN   TestFindPerAcceleratorMetrics/exact_name_match
+--- PASS: TestFindPerAcceleratorMetrics/exact_name_match (0.00s)
+=== RUN   TestFindPerAcceleratorMetrics/exact_name_with_no_device_label_excluded
+--- PASS: TestFindPerAcceleratorMetrics/exact_name_with_no_device_label_excluded (0.00s)
+=== RUN   TestFindPerAcceleratorMetrics/no_match_for_cpu_metric_despite_device-like_label_key
+--- PASS: TestFindPerAcceleratorMetrics/no_match_for_cpu_metric_despite_device-like_label_key (0.00s)
+--- PASS: TestFindPerAcceleratorMetrics (0.00s)
+=== RUN   TestAdvancedInferenceIngress
+    advanced_ingress_inference_test.go:209: Skipping Advanced Inference Ingress test: -gaie-gateway-class not set. Set it to the name of a GatewayClass that supports GAIE. Platforms that do not support GAIE may leave it unset to opt out.
+--- SKIP: TestAdvancedInferenceIngress (0.00s)
+=== RUN   TestBuildInferencePool
+--- PASS: TestBuildInferencePool (0.00s)
+=== RUN   TestBuildGAIEGateway
+--- PASS: TestBuildGAIEGateway (0.00s)
+=== RUN   TestBuildGAIEHTTPRoute
+--- PASS: TestBuildGAIEHTTPRoute (0.00s)
+=== RUN   TestBuildGAIEBackendPod
+--- PASS: TestBuildGAIEBackendPod (0.00s)
+=== RUN   TestBuildGAIEEPP
+--- PASS: TestBuildGAIEEPP (0.00s)
+=== RUN   TestGAIEProbeScript
+--- PASS: TestGAIEProbeScript (0.00s)
+=== RUN   TestGAIEBackendScript
+--- PASS: TestGAIEBackendScript (0.00s)
+=== RUN   TestSecureAcceleratorAccess
+    util_test.go:406: Checking environment: Found ResourceSlice: 00000-gpu.nvidia.com-ip-10-0-144-0.eu-north-1.compute.inter9hdj (Node: ip-10-0-144-0.eu-north-1.compute.internal, Driver: gpu.nvidia.com, Devices: 1)
+    util_test.go:311: Auto-detected allocation mode: dra
+    util_test.go:278: Secure accelerator access test running with allocation mode: dra (accelerator node: ip-10-0-144-0.eu-north-1.compute.internal)
+=== RUN   TestSecureAcceleratorAccess/PositiveAccessTest
+    util_test.go:750: Waiting for Pod pos-pod to be running...
+    util_test.go:951: Waiting to see if Pod pos-pod/prober logs contain 'RESULT: ACCELERATOR_COUNT=1'...
+    util_test.go:967: PASS: prober sees exactly 1 accelerator device(s).
+--- PASS: TestSecureAcceleratorAccess/PositiveAccessTest (38.49s)
+=== RUN   TestSecureAcceleratorAccess/NegativeIsolationTest
+    util_test.go:750: Waiting for Pod neg-pod to be running...
+    util_test.go:951: Waiting to see if Pod neg-pod/prober logs contain 'RESULT: ACCELERATOR_COUNT=0'...
+    util_test.go:967: PASS: prober sees exactly 0 accelerator device(s).
+--- PASS: TestSecureAcceleratorAccess/NegativeIsolationTest (35.42s)
+=== RUN   TestSecureAcceleratorAccess/MultiContainerIsolationTest
+    util_test.go:750: Waiting for Pod multi-container-pod to be running...
+    util_test.go:951: Waiting to see if Pod multi-container-pod/authorized logs contain 'RESULT: ACCELERATOR_COUNT=1'...
+    util_test.go:967: PASS: authorized sees exactly 1 accelerator device(s).
+    util_test.go:951: Waiting to see if Pod multi-container-pod/unauthorized logs contain 'RESULT: ACCELERATOR_COUNT=0'...
+    util_test.go:967: PASS: unauthorized sees exactly 0 accelerator device(s).
+--- PASS: TestSecureAcceleratorAccess/MultiContainerIsolationTest (38.48s)
+    ai_conformance_test.go:28: Cleaning up namespace ai-conformance-jhwsj...
+--- PASS: TestSecureAcceleratorAccess (120.74s)
+=== RUN   TestAIServiceMetrics
+    ai_service_metrics_test.go:106: AI service metrics test is not configured; set -service-metrics-prometheus-service=<namespace>/<name>:<port> or -service-metrics-query-url=<url> to point the test at the platform's monitoring query API
+--- SKIP: TestAIServiceMetrics (0.00s)
+=== RUN   TestParsePrometheusService
+=== RUN   TestParsePrometheusService/monitoring/prometheus-operated:9090
+--- PASS: TestParsePrometheusService/monitoring/prometheus-operated:9090 (0.00s)
+=== RUN   TestParsePrometheusService/monitoring/prometheus:web
+--- PASS: TestParsePrometheusService/monitoring/prometheus:web (0.00s)
+=== RUN   TestParsePrometheusService/prometheus-operated:9090
+--- PASS: TestParsePrometheusService/prometheus-operated:9090 (0.00s)
+=== RUN   TestParsePrometheusService/monitoring/prometheus-operated
+--- PASS: TestParsePrometheusService/monitoring/prometheus-operated (0.00s)
+=== RUN   TestParsePrometheusService/monitoring/prometheus-operated:
+--- PASS: TestParsePrometheusService/monitoring/prometheus-operated: (0.00s)
+=== RUN   TestParsePrometheusService//prometheus:9090
+--- PASS: TestParsePrometheusService//prometheus:9090 (0.00s)
+=== RUN   TestParsePrometheusService/a/b/c:9090
+--- PASS: TestParsePrometheusService/a/b/c:9090 (0.00s)
+--- PASS: TestParsePrometheusService (0.00s)
+=== RUN   TestParseKeyValueLabels
+=== RUN   TestParseKeyValueLabels/two_labels
+--- PASS: TestParseKeyValueLabels/two_labels (0.00s)
+=== RUN   TestParseKeyValueLabels/empty
+--- PASS: TestParseKeyValueLabels/empty (0.00s)
+=== RUN   TestParseKeyValueLabels/missing_value_separator
+--- PASS: TestParseKeyValueLabels/missing_value_separator (0.00s)
+=== RUN   TestParseKeyValueLabels/empty_key
+--- PASS: TestParseKeyValueLabels/empty_key (0.00s)
+=== RUN   TestParseKeyValueLabels/empty_pair
+--- PASS: TestParseKeyValueLabels/empty_pair (0.00s)
+--- PASS: TestParseKeyValueLabels (0.00s)
+=== RUN   TestParseSingleSample
+=== RUN   TestParseSingleSample/single_sample
+--- PASS: TestParseSingleSample/single_sample (0.00s)
+=== RUN   TestParseSingleSample/empty_result_before_first_scrape
+--- PASS: TestParseSingleSample/empty_result_before_first_scrape (0.00s)
+=== RUN   TestParseSingleSample/query_error
+--- PASS: TestParseSingleSample/query_error (0.00s)
+=== RUN   TestParseSingleSample/matrix_result
+--- PASS: TestParseSingleSample/matrix_result (0.00s)
+=== RUN   TestParseSingleSample/more_than_one_sample
+--- PASS: TestParseSingleSample/more_than_one_sample (0.00s)
+=== RUN   TestParseSingleSample/non-numeric_value
+--- PASS: TestParseSingleSample/non-numeric_value (0.00s)
+=== RUN   TestParseSingleSample/not_JSON
+--- PASS: TestParseSingleSample/not_JSON (0.00s)
+--- PASS: TestParseSingleSample (0.00s)
+=== RUN   TestRenderScrapeManifest
+=== RUN   TestRenderScrapeManifest/multi-document_template
+--- PASS: TestRenderScrapeManifest/multi-document_template (0.00s)
+=== RUN   TestRenderScrapeManifest/unknown_field
+--- PASS: TestRenderScrapeManifest/unknown_field (0.00s)
+=== RUN   TestRenderScrapeManifest/missing_kind
+--- PASS: TestRenderScrapeManifest/missing_kind (0.00s)
+=== RUN   TestRenderScrapeManifest/empty_manifest
+--- PASS: TestRenderScrapeManifest/empty_manifest (0.00s)
+--- PASS: TestRenderScrapeManifest (0.00s)
+=== RUN   TestBuildServiceMonitor
+--- PASS: TestBuildServiceMonitor (0.00s)
+=== RUN   TestBuildMetricsWorkload
+--- PASS: TestBuildMetricsWorkload (0.00s)
+=== RUN   TestMetricExpectations
+--- PASS: TestMetricExpectations (0.00s)
+=== RUN   TestWaitForBaselines
+=== RUN   TestWaitForBaselines/series_appear_after_a_few_scrapes
+--- PASS: TestWaitForBaselines/series_appear_after_a_few_scrapes (0.07s)
+=== RUN   TestWaitForBaselines/gauge_never_collected
+--- PASS: TestWaitForBaselines/gauge_never_collected (0.20s)
+--- PASS: TestWaitForBaselines (0.27s)
+=== RUN   TestWaitForIncrease
+=== RUN   TestWaitForIncrease/counters_stored_relative_to_the_first_sample
+--- PASS: TestWaitForIncrease/counters_stored_relative_to_the_first_sample (0.00s)
+=== RUN   TestWaitForIncrease/nonzero_baseline
+--- PASS: TestWaitForIncrease/nonzero_baseline (0.00s)
+=== RUN   TestWaitForIncrease/dip_below_baseline_then_recovery
+--- PASS: TestWaitForIncrease/dip_below_baseline_then_recovery (0.00s)
+=== RUN   TestWaitForIncrease/extra_requests
+--- PASS: TestWaitForIncrease/extra_requests (0.00s)
+=== RUN   TestWaitForIncrease/partial_increase
+--- PASS: TestWaitForIncrease/partial_increase (0.20s)
+=== RUN   TestWaitForIncrease/counter_reset
+--- PASS: TestWaitForIncrease/counter_reset (0.20s)
+--- PASS: TestWaitForIncrease (0.41s)
+=== RUN   TestHTTPQuerier
+=== RUN   TestHTTPQuerier/token,_header_and_ca
+--- PASS: TestHTTPQuerier/token,_header_and_ca (0.02s)
+=== RUN   TestHTTPQuerier/token_file_wins_over_Authorization_header
+--- PASS: TestHTTPQuerier/token_file_wins_over_Authorization_header (0.01s)
+=== RUN   TestHTTPQuerier/wrong_token
+--- PASS: TestHTTPQuerier/wrong_token (0.01s)
+=== RUN   TestHTTPQuerier/no_tenant_header
+--- PASS: TestHTTPQuerier/no_tenant_header (0.00s)
+=== RUN   TestHTTPQuerier/no_ca
+--- PASS: TestHTTPQuerier/no_ca (0.00s)
+=== RUN   TestHTTPQuerier/non-PEM_ca
+--- PASS: TestHTTPQuerier/non-PEM_ca (0.00s)
+=== RUN   TestHTTPQuerier/missing_token_file
+--- PASS: TestHTTPQuerier/missing_token_file (0.00s)
+2026/12/10 17:23:29 http: TLS handshake error from 127.0.0.1:42872: remote error: tls: bad certificate
+--- PASS: TestHTTPQuerier (0.04s)
+=== RUN   TestPermanentQueryError
+--- PASS: TestPermanentQueryError (0.00s)
+=== RUN   TestWaitForBaselinesQueryErrors
+=== RUN   TestWaitForBaselinesQueryErrors/client_error_fails_fast
+--- PASS: TestWaitForBaselinesQueryErrors/client_error_fails_fast (0.00s)
+=== RUN   TestWaitForBaselinesQueryErrors/server_error_is_retried
+--- PASS: TestWaitForBaselinesQueryErrors/server_error_is_retried (0.20s)
+--- PASS: TestWaitForBaselinesQueryErrors (0.20s)
+=== RUN   TestDeployMetricsWorkload
+--- PASS: TestDeployMetricsWorkload (0.01s)
+=== RUN   TestServiceMonitorAvailable
+--- PASS: TestServiceMonitorAvailable (0.00s)
+=== RUN   TestCheckMetricsWorkloadIntact
+=== RUN   TestCheckMetricsWorkloadIntact/running
+--- PASS: TestCheckMetricsWorkloadIntact/running (0.00s)
+=== RUN   TestCheckMetricsWorkloadIntact/failed
+--- PASS: TestCheckMetricsWorkloadIntact/failed (0.00s)
+=== RUN   TestCheckMetricsWorkloadIntact/restarted
+--- PASS: TestCheckMetricsWorkloadIntact/restarted (0.00s)
+=== RUN   TestCheckMetricsWorkloadIntact/deleted
+--- PASS: TestCheckMetricsWorkloadIntact/deleted (0.00s)
+--- PASS: TestCheckMetricsWorkloadIntact (0.00s)
+=== RUN   TestValidateMetricsFlags
+=== RUN   TestValidateMetricsFlags/defaults
+--- PASS: TestValidateMetricsFlags/defaults (0.00s)
+=== RUN   TestValidateMetricsFlags/service
+--- PASS: TestValidateMetricsFlags/service (0.00s)
+=== RUN   TestValidateMetricsFlags/url_with_token
+--- PASS: TestValidateMetricsFlags/url_with_token (0.00s)
+=== RUN   TestValidateMetricsFlags/url_with_headers_and_ca
+--- PASS: TestValidateMetricsFlags/url_with_headers_and_ca (0.00s)
+=== RUN   TestValidateMetricsFlags/both_endpoints
+--- PASS: TestValidateMetricsFlags/both_endpoints (0.00s)
+=== RUN   TestValidateMetricsFlags/token_without_url
+--- PASS: TestValidateMetricsFlags/token_without_url (0.00s)
+=== RUN   TestValidateMetricsFlags/token_only
+--- PASS: TestValidateMetricsFlags/token_only (0.00s)
+=== RUN   TestValidateMetricsFlags/headers_without_url
+--- PASS: TestValidateMetricsFlags/headers_without_url (0.00s)
+=== RUN   TestValidateMetricsFlags/ca_without_url
+--- PASS: TestValidateMetricsFlags/ca_without_url (0.00s)
+=== RUN   TestValidateMetricsFlags/bad_headers
+--- PASS: TestValidateMetricsFlags/bad_headers (0.00s)
+=== RUN   TestValidateMetricsFlags/missing_ca_file
+--- PASS: TestValidateMetricsFlags/missing_ca_file (0.00s)
+=== RUN   TestValidateMetricsFlags/zero_timeout
+--- PASS: TestValidateMetricsFlags/zero_timeout (0.00s)
+=== RUN   TestValidateMetricsFlags/missing_manifest
+--- PASS: TestValidateMetricsFlags/missing_manifest (0.00s)
+=== RUN   TestValidateMetricsFlags/bad_labels
+--- PASS: TestValidateMetricsFlags/bad_labels (0.00s)
+--- PASS: TestValidateMetricsFlags (0.00s)
+=== RUN   TestApplyScrapeConfigServiceMonitor
+=== RUN   TestApplyScrapeConfigServiceMonitor/apply
+    ai_service_metrics_unit_test.go:702: Created scrape configuration ServiceMonitor ai-service-metrics-abcde/ai-metrics-stub
+--- PASS: TestApplyScrapeConfigServiceMonitor/apply (0.00s)
+--- PASS: TestApplyScrapeConfigServiceMonitor (0.00s)
+=== RUN   TestApplyScrapeConfigManifest
+=== RUN   TestApplyScrapeConfigManifest/apply
+    ai_service_metrics_unit_test.go:751: Created scrape configuration PodMonitoring ai-service-metrics-abcde/ai-metrics-stub
+    ai_service_metrics_unit_test.go:751: Created scrape configuration ConfigMap other-ns/scrape-run123
+--- PASS: TestApplyScrapeConfigManifest/apply (0.00s)
+--- PASS: TestApplyScrapeConfigManifest (0.00s)
+=== RUN   TestDetectAllocationMode
+=== RUN   TestDetectAllocationMode/auto_prefers_DRA_when_DeviceClass_and_node-backed_slices_exist
+    util_test.go:406: Checking environment: Found ResourceSlice: node1-gpu (Node: node1, Driver: gpu.nvidia.com, Devices: 8)
+    util_test.go:311: Auto-detected allocation mode: dra
+--- PASS: TestDetectAllocationMode/auto_prefers_DRA_when_DeviceClass_and_node-backed_slices_exist (0.00s)
+=== RUN   TestDetectAllocationMode/auto_falls_back_to_device_plugin_on_stale_DeviceClass_without_slices
+    util_test.go:314: DRA not usable (no complete current-generation ResourceSlice with allocatable devices found for driver gpu.nvidia.com); trying device plugin...
+    util_test.go:594: Checking environment: Found Ready node node1 with allocatable nvidia.com/gpu: 8
+    util_test.go:322: Auto-detected allocation mode: device-plugin
+--- PASS: TestDetectAllocationMode/auto_falls_back_to_device_plugin_on_stale_DeviceClass_without_slices (0.00s)
+=== RUN   TestDetectAllocationMode/auto_falls_back_when_slices_have_no_devices
+    util_test.go:314: DRA not usable (no complete current-generation ResourceSlice with allocatable devices found for driver gpu.nvidia.com); trying device plugin...
+    util_test.go:594: Checking environment: Found Ready node node1 with allocatable nvidia.com/gpu: 8
+    util_test.go:322: Auto-detected allocation mode: device-plugin
+--- PASS: TestDetectAllocationMode/auto_falls_back_when_slices_have_no_devices (0.00s)
+=== RUN   TestDetectAllocationMode/auto_falls_back_when_slices_belong_to_an_unrelated_driver
+    util_test.go:314: DRA not usable (no complete current-generation ResourceSlice with allocatable devices found for driver gpu.nvidia.com); trying device plugin...
+    util_test.go:594: Checking environment: Found Ready node node1 with allocatable nvidia.com/gpu: 8
+    util_test.go:322: Auto-detected allocation mode: device-plugin
+--- PASS: TestDetectAllocationMode/auto_falls_back_when_slices_belong_to_an_unrelated_driver (0.00s)
+=== RUN   TestDetectAllocationMode/auto_falls_back_on_a_ComputeDomain-only_cluster_without_a_GPU_DeviceClass
+    util_test.go:314: DRA not usable (failed to get DeviceClass gpu.nvidia.com (is the DRA API resource.k8s.io/v1 enabled?): deviceclasses.resource.k8s.io "gpu.nvidia.com" not found); trying device plugin...
+    util_test.go:594: Checking environment: Found Ready node node1 with allocatable nvidia.com/gpu: 8
+    util_test.go:322: Auto-detected allocation mode: device-plugin
+--- PASS: TestDetectAllocationMode/auto_falls_back_on_a_ComputeDomain-only_cluster_without_a_GPU_DeviceClass (0.00s)
+=== RUN   TestDetectAllocationMode/auto_falls_back_when_the_only_slice-backed_node_is_NotReady
+    util_test.go:314: DRA not usable (ResourceSlices for driver gpu.nvidia.com exist, but none is reachable from a Ready, schedulable node); trying device plugin...
+    util_test.go:594: Checking environment: Found Ready node node1 with allocatable nvidia.com/gpu: 8
+    util_test.go:322: Auto-detected allocation mode: device-plugin
+--- PASS: TestDetectAllocationMode/auto_falls_back_when_the_only_slice-backed_node_is_NotReady (0.00s)
+=== RUN   TestDetectAllocationMode/auto_errors_when_neither_mechanism_is_usable
+    util_test.go:314: DRA not usable (failed to get DeviceClass gpu.nvidia.com (is the DRA API resource.k8s.io/v1 enabled?): deviceclasses.resource.k8s.io "gpu.nvidia.com" not found); trying device plugin...
+--- PASS: TestDetectAllocationMode/auto_errors_when_neither_mechanism_is_usable (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_dra_succeeds_when_a_Ready_node_backs_the_slices
+    util_test.go:406: Checking environment: Found ResourceSlice: node1-gpu (Node: node1, Driver: gpu.nvidia.com, Devices: 4)
+--- PASS: TestDetectAllocationMode/explicit_dra_succeeds_when_a_Ready_node_backs_the_slices (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_dra_fails_without_DeviceClass
+--- PASS: TestDetectAllocationMode/explicit_dra_fails_without_DeviceClass (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_dra_fails_when_slices_exist_but_their_node_is_NotReady
+--- PASS: TestDetectAllocationMode/explicit_dra_fails_when_slices_exist_but_their_node_is_NotReady (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_dra_fails_when_the_slice's_node_does_not_exist
+--- PASS: TestDetectAllocationMode/explicit_dra_fails_when_the_slice's_node_does_not_exist (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_device-plugin_succeeds_with_Ready_GPU_node
+    util_test.go:594: Checking environment: Found Ready node node1 with allocatable nvidia.com/gpu: 8
+--- PASS: TestDetectAllocationMode/explicit_device-plugin_succeeds_with_Ready_GPU_node (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_device-plugin_fails_with_no_capacity
+--- PASS: TestDetectAllocationMode/explicit_device-plugin_fails_with_no_capacity (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_device-plugin_ignores_NotReady_nodes
+--- PASS: TestDetectAllocationMode/explicit_device-plugin_ignores_NotReady_nodes (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_device-plugin_ignores_unschedulable_nodes
+--- PASS: TestDetectAllocationMode/explicit_device-plugin_ignores_unschedulable_nodes (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_device-plugin_rejects_a_DRA-backed_extended_resource
+    util_test.go:594: Checking environment: Found Ready node node1 with allocatable nvidia.com/gpu: 8
+--- PASS: TestDetectAllocationMode/explicit_device-plugin_rejects_a_DRA-backed_extended_resource (0.00s)
+=== RUN   TestDetectAllocationMode/auto_fallback_rejects_a_DRA-backed_extended_resource
+    util_test.go:314: DRA not usable (no complete current-generation ResourceSlice with allocatable devices found for driver gpu.nvidia.com); trying device plugin...
+    util_test.go:594: Checking environment: Found Ready node node1 with allocatable nvidia.com/gpu: 8
+--- PASS: TestDetectAllocationMode/auto_fallback_rejects_a_DRA-backed_extended_resource (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_dra_resolves_a_nodeSelector_slice_against_a_matching_Ready_node
+    util_test.go:406: Checking environment: Found ResourceSlice: sel-gpu (Node: gpu-node, Driver: gpu.nvidia.com, Devices: 4)
+--- PASS: TestDetectAllocationMode/explicit_dra_resolves_a_nodeSelector_slice_against_a_matching_Ready_node (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_dra_fails_when_the_nodeSelector_matches_no_usable_node
+--- PASS: TestDetectAllocationMode/explicit_dra_fails_when_the_nodeSelector_matches_no_usable_node (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_dra_resolves_an_allNodes_slice_to_a_usable_node
+    util_test.go:406: Checking environment: Found ResourceSlice: all-gpu (Node: node1, Driver: gpu.nvidia.com, Devices: 4)
+--- PASS: TestDetectAllocationMode/explicit_dra_resolves_an_allNodes_slice_to_a_usable_node (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_dra_fails_for_an_allNodes_slice_with_no_usable_nodes
+--- PASS: TestDetectAllocationMode/explicit_dra_fails_for_an_allNodes_slice_with_no_usable_nodes (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_dra_uses_only_the_highest_pool_generation
+    util_test.go:406: Checking environment: Found ResourceSlice: gen2 (Node: node1, Driver: gpu.nvidia.com, Devices: 8)
+--- PASS: TestDetectAllocationMode/explicit_dra_uses_only_the_highest_pool_generation (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_dra_ignores_devices_only_advertised_by_an_obsolete_pool_generation
+--- PASS: TestDetectAllocationMode/explicit_dra_ignores_devices_only_advertised_by_an_obsolete_pool_generation (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_dra_ignores_an_incomplete_current-generation_pool
+--- PASS: TestDetectAllocationMode/explicit_dra_ignores_an_incomplete_current-generation_pool (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_dra_accepts_a_complete_multi-slice_pool
+    util_test.go:406: Checking environment: Found ResourceSlice: part1 (Node: node1, Driver: gpu.nvidia.com, Devices: 8)
+--- PASS: TestDetectAllocationMode/explicit_dra_accepts_a_complete_multi-slice_pool (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_dra_fails_when_every_device_is_taint-blocked
+--- PASS: TestDetectAllocationMode/explicit_dra_fails_when_every_device_is_taint-blocked (0.00s)
+=== RUN   TestDetectAllocationMode/allNodes_slice_prefers_a_node_advertising_the_extended_resource
+    util_test.go:406: Checking environment: Found ResourceSlice: all-gpu (Node: zzz-gpu, Driver: gpu.nvidia.com, Devices: 4)
+--- PASS: TestDetectAllocationMode/allNodes_slice_prefers_a_node_advertising_the_extended_resource (0.00s)
+=== RUN   TestDetectAllocationMode/explicit_dra_resolves_per-device_node_selection
+    util_test.go:406: Checking environment: Found ResourceSlice: pd-gpu (Node: node1, Driver: gpu.nvidia.com, Devices: 1)
+--- PASS: TestDetectAllocationMode/explicit_dra_resolves_per-device_node_selection (0.00s)
+=== RUN   TestDetectAllocationMode/invalid_mode_value_is_rejected
+--- PASS: TestDetectAllocationMode/invalid_mode_value_is_rejected (0.00s)
+--- PASS: TestDetectAllocationMode (0.00s)
+=== RUN   TestExtendedResourceGuardFailsClosed
+=== RUN   TestExtendedResourceGuardFailsClosed/API-not-served_NotFound_passes_the_guard
+    util_test.go:594: Checking environment: Found Ready node node1 with allocatable nvidia.com/gpu: 8
+--- PASS: TestExtendedResourceGuardFailsClosed/API-not-served_NotFound_passes_the_guard (0.00s)
+=== RUN   TestExtendedResourceGuardFailsClosed/Forbidden_fails_closed
+    util_test.go:594: Checking environment: Found Ready node node1 with allocatable nvidia.com/gpu: 8
+--- PASS: TestExtendedResourceGuardFailsClosed/Forbidden_fails_closed (0.00s)
+=== RUN   TestExtendedResourceGuardFailsClosed/transient_API_error_fails_closed
+    util_test.go:594: Checking environment: Found Ready node node1 with allocatable nvidia.com/gpu: 8
+--- PASS: TestExtendedResourceGuardFailsClosed/transient_API_error_fails_closed (0.00s)
+--- PASS: TestExtendedResourceGuardFailsClosed (0.00s)
+=== RUN   TestLookupAcceleratorConfig
+--- PASS: TestLookupAcceleratorConfig (0.00s)
+=== RUN   TestBuildTestPod
+=== RUN   TestBuildTestPod/dra_grant_wires_the_claim_to_the_first_container_only
+--- PASS: TestBuildTestPod/dra_grant_wires_the_claim_to_the_first_container_only (0.00s)
+=== RUN   TestBuildTestPod/device-plugin_grant_sets_the_extended_resource_on_the_first_container_only
+--- PASS: TestBuildTestPod/device-plugin_grant_sets_the_extended_resource_on_the_first_container_only (0.00s)
+=== RUN   TestBuildTestPod/no_grant_leaves_both_containers_without_accelerator_requests
+--- PASS: TestBuildTestPod/no_grant_leaves_both_containers_without_accelerator_requests (0.00s)
+=== RUN   TestBuildTestPod/nodeName_pinning_is_applied
+--- PASS: TestBuildTestPod/nodeName_pinning_is_applied (0.00s)
+=== RUN   TestBuildTestPod/unknown_allocation_mode_is_rejected
+--- PASS: TestBuildTestPod/unknown_allocation_mode_is_rejected (0.00s)
+--- PASS: TestBuildTestPod (0.00s)
+=== RUN   TestWaitForPodsRunning
+=== RUN   TestWaitForPodsRunning/returns_all_running_pods
+--- PASS: TestWaitForPodsRunning/returns_all_running_pods (0.00s)
+=== RUN   TestWaitForPodsRunning/times_out_while_a_pod_is_pending
+--- PASS: TestWaitForPodsRunning/times_out_while_a_pod_is_pending (0.05s)
+=== RUN   TestWaitForPodsRunning/fails_fast_on_a_permanent_API_error
+--- PASS: TestWaitForPodsRunning/fails_fast_on_a_permanent_API_error (0.00s)
+--- PASS: TestWaitForPodsRunning (0.05s)
+=== RUN   TestPodGeneratedClaims
+=== RUN   TestPodGeneratedClaims/prefers_the_live_pod
+--- PASS: TestPodGeneratedClaims/prefers_the_live_pod (0.00s)
+=== RUN   TestPodGeneratedClaims/falls_back_to_the_known_pod_when_the_live_pod_is_gone
+--- PASS: TestPodGeneratedClaims/falls_back_to_the_known_pod_when_the_live_pod_is_gone (0.00s)
+=== RUN   TestPodGeneratedClaims/surfaces_non-NotFound_GET_errors_while_still_using_the_known_pod
+--- PASS: TestPodGeneratedClaims/surfaces_non-NotFound_GET_errors_while_still_using_the_known_pod (0.00s)
+=== RUN   TestPodGeneratedClaims/returns_nothing_when_the_pod_is_gone,_nothing_is_known,_and_no_claims_exist
+--- PASS: TestPodGeneratedClaims/returns_nothing_when_the_pod_is_gone,_nothing_is_known,_and_no_claims_exist (0.00s)
+=== RUN   TestPodGeneratedClaims/scans_owned_claims_when_the_live_pod's_claim_status_is_not_yet_patched
+--- PASS: TestPodGeneratedClaims/scans_owned_claims_when_the_live_pod's_claim_status_is_not_yet_patched (0.00s)
+=== RUN   TestPodGeneratedClaims/finds_an_orphaned_claim_via_owner_reference_when_the_pod_was_never_observed
+--- PASS: TestPodGeneratedClaims/finds_an_orphaned_claim_via_owner_reference_when_the_pod_was_never_observed (0.00s)
+=== RUN   TestPodGeneratedClaims/propagates_claim-list_errors_during_the_owner_scan
+--- PASS: TestPodGeneratedClaims/propagates_claim-list_errors_during_the_owner_scan (0.00s)
+--- PASS: TestPodGeneratedClaims (0.00s)
+=== RUN   TestDeleteAndAwaitRelease
+=== RUN   TestDeleteAndAwaitRelease/waits_for_pod_deletion_and_released_claim
+--- PASS: TestDeleteAndAwaitRelease/waits_for_pod_deletion_and_released_claim (0.00s)
+=== RUN   TestDeleteAndAwaitRelease/processes_claims_even_when_the_pod_is_already_gone
+--- PASS: TestDeleteAndAwaitRelease/processes_claims_even_when_the_pod_is_already_gone (0.20s)
+=== RUN   TestDeleteAndAwaitRelease/claim_already_garbage-collected_is_fine
+--- PASS: TestDeleteAndAwaitRelease/claim_already_garbage-collected_is_fine (0.00s)
+=== RUN   TestDeleteAndAwaitRelease/post-deletion_rescan_finds_a_claim_created_after_the_pre-delete_capture
+--- PASS: TestDeleteAndAwaitRelease/post-deletion_rescan_finds_a_claim_created_after_the_pre-delete_capture (0.20s)
+=== RUN   TestDeleteAndAwaitRelease/propagates_pod_delete_API_errors
+--- PASS: TestDeleteAndAwaitRelease/propagates_pod_delete_API_errors (0.00s)
+=== RUN   TestDeleteAndAwaitRelease/retries_transient_pod_delete_API_errors
+--- PASS: TestDeleteAndAwaitRelease/retries_transient_pod_delete_API_errors (2.00s)
+--- PASS: TestDeleteAndAwaitRelease (2.40s)
+=== RUN   TestIsRetryableAPIError
+--- PASS: TestIsRetryableAPIError (0.00s)
+=== RUN   TestDeletePodAndWait
+--- PASS: TestDeletePodAndWait (0.00s)
+=== RUN   TestAcceleratorClusterAutoscaling
+    util_test.go:406: Checking environment: Found ResourceSlice: 00000-gpu.nvidia.com-ip-10-0-144-0.eu-north-1.compute.inter9hdj (Node: ip-10-0-144-0.eu-north-1.compute.internal, Driver: gpu.nvidia.com, Devices: 1)
+    util_test.go:311: Auto-detected allocation mode: dra
+    cluster_autoscaling_test.go:101: Accelerator autoscaling test running with allocation mode: dra
+    cluster_autoscaling_test.go:117: Captured accelerator pool baseline: 1 Ready, schedulable nodes matching ai-conformance.giantswarm.io/pool=autoscaling
+    cluster_autoscaling_test.go:183: Baseline established: 1 accelerator Pods occupy 1 distinct pool nodes
+    cluster_autoscaling_test.go:201: Scale-up triggered by Pending Pod autoscaler-trigger: 0/9 nodes are available: 1 cannot allocate all claims, 3 node(s) had untolerated taint(s), 5 node(s) didn't match Pod's node affinity/selector. preemption: 0/9 nodes are available: 9 Preemption is not helpful for scheduling.
+    cluster_autoscaling_test.go:225: PASS: Accelerator pool scaled from 1 to 2 nodes; trigger Pod is Running on new node ip-10-0-196-226.eu-north-1.compute.internal
+    cluster_autoscaling_test.go:245: PASS: Accelerator pool returned to its baseline size of 1 nodes
+    cluster_autoscaling_test.go:128: Cleaning up namespace accelerator-autoscaling-7dhc5...
+--- PASS: TestAcceleratorClusterAutoscaling (1307.13s)
+=== RUN   TestParseNodePoolLabel
+=== RUN   TestParseNodePoolLabel/simple_label
+--- PASS: TestParseNodePoolLabel/simple_label (0.00s)
+=== RUN   TestParseNodePoolLabel/qualified_label
+--- PASS: TestParseNodePoolLabel/qualified_label (0.00s)
+=== RUN   TestParseNodePoolLabel/empty
+--- PASS: TestParseNodePoolLabel/empty (0.00s)
+=== RUN   TestParseNodePoolLabel/missing_equals
+--- PASS: TestParseNodePoolLabel/missing_equals (0.00s)
+=== RUN   TestParseNodePoolLabel/multiple_equals
+--- PASS: TestParseNodePoolLabel/multiple_equals (0.00s)
+=== RUN   TestParseNodePoolLabel/empty_key
+--- PASS: TestParseNodePoolLabel/empty_key (0.00s)
+=== RUN   TestParseNodePoolLabel/empty_value
+--- PASS: TestParseNodePoolLabel/empty_value (0.00s)
+=== RUN   TestParseNodePoolLabel/invalid_key
+--- PASS: TestParseNodePoolLabel/invalid_key (0.00s)
+=== RUN   TestParseNodePoolLabel/invalid_value
+--- PASS: TestParseNodePoolLabel/invalid_value (0.00s)
+--- PASS: TestParseNodePoolLabel (0.00s)
+=== RUN   TestValidateAutoscalerDurations
+=== RUN   TestValidateAutoscalerDurations/zero_pending_timeout
+--- PASS: TestValidateAutoscalerDurations/zero_pending_timeout (0.00s)
+=== RUN   TestValidateAutoscalerDurations/zero_scale-up_timeout
+--- PASS: TestValidateAutoscalerDurations/zero_scale-up_timeout (0.00s)
+=== RUN   TestValidateAutoscalerDurations/zero_scale-down_timeout
+--- PASS: TestValidateAutoscalerDurations/zero_scale-down_timeout (0.00s)
+=== RUN   TestValidateAutoscalerDurations/negative_stability_window
+--- PASS: TestValidateAutoscalerDurations/negative_stability_window (0.00s)
+=== RUN   TestValidateAutoscalerDurations/stability_window_equals_scale-down_timeout
+--- PASS: TestValidateAutoscalerDurations/stability_window_equals_scale-down_timeout (0.00s)
+--- PASS: TestValidateAutoscalerDurations (0.00s)
+=== RUN   TestAutoscalerPodDeadlineSeconds
+--- PASS: TestAutoscalerPodDeadlineSeconds (0.00s)
+=== RUN   TestBuildAutoscalingPod
+=== RUN   TestBuildAutoscalingPod/device_plugin
+--- PASS: TestBuildAutoscalingPod/device_plugin (0.00s)
+=== RUN   TestBuildAutoscalingPod/DRA
+--- PASS: TestBuildAutoscalingPod/DRA (0.00s)
+=== RUN   TestBuildAutoscalingPod/trigger_omits_anti-affinity
+--- PASS: TestBuildAutoscalingPod/trigger_omits_anti-affinity (0.00s)
+--- PASS: TestBuildAutoscalingPod (0.00s)
+=== RUN   TestReadyPoolNodes
+--- PASS: TestReadyPoolNodes (0.00s)
+=== RUN   TestPodUnschedulable
+=== RUN   TestPodUnschedulable/no_conditions
+--- PASS: TestPodUnschedulable/no_conditions (0.00s)
+=== RUN   TestPodUnschedulable/unschedulable
+--- PASS: TestPodUnschedulable/unschedulable (0.00s)
+=== RUN   TestPodUnschedulable/scheduled
+--- PASS: TestPodUnschedulable/scheduled (0.00s)
+=== RUN   TestPodUnschedulable/different_reason
+--- PASS: TestPodUnschedulable/different_reason (0.00s)
+--- PASS: TestPodUnschedulable (0.00s)
+=== RUN   TestVerifyBaselinePlacement
+=== RUN   TestVerifyBaselinePlacement/covers_every_baseline_node
+--- PASS: TestVerifyBaselinePlacement/covers_every_baseline_node (0.00s)
+=== RUN   TestVerifyBaselinePlacement/rejects_duplicate_placement
+--- PASS: TestVerifyBaselinePlacement/rejects_duplicate_placement (0.00s)
+--- PASS: TestVerifyBaselinePlacement (0.00s)
+=== RUN   TestSameNodeIdentitySet
+--- PASS: TestSameNodeIdentitySet (0.00s)
+=== RUN   TestVerifyPoolIsIdle
+=== RUN   TestVerifyPoolIsIdle/filters_terminal_Pods_at_the_API_server
+--- PASS: TestVerifyPoolIsIdle/filters_terminal_Pods_at_the_API_server (0.00s)
+=== RUN   TestVerifyPoolIsIdle/ignores_test_and_DaemonSet_Pods
+--- PASS: TestVerifyPoolIsIdle/ignores_test_and_DaemonSet_Pods (0.00s)
+=== RUN   TestVerifyPoolIsIdle/rejects_a_foreign_scheduled_Pod
+--- PASS: TestVerifyPoolIsIdle/rejects_a_foreign_scheduled_Pod (0.00s)
+=== RUN   TestVerifyPoolIsIdle/rejects_foreign_pending_accelerator_demand
+--- PASS: TestVerifyPoolIsIdle/rejects_foreign_pending_accelerator_demand (0.00s)
+=== RUN   TestVerifyPoolIsIdle/rejects_other_pending_target-pool_demand
+--- PASS: TestVerifyPoolIsIdle/rejects_other_pending_target-pool_demand (0.00s)
+=== RUN   TestVerifyPoolIsIdle/rejects_foreign_DRA_claims_outside_the_pool
+--- PASS: TestVerifyPoolIsIdle/rejects_foreign_DRA_claims_outside_the_pool (0.00s)
+=== RUN   TestVerifyPoolIsIdle/rejects_allocated_ResourceClaims_outside_the_test_namespace
+--- PASS: TestVerifyPoolIsIdle/rejects_allocated_ResourceClaims_outside_the_test_namespace (0.00s)
+--- PASS: TestVerifyPoolIsIdle (0.00s)
+=== RUN   TestWaitForScaleDown
+=== RUN   TestWaitForScaleDown/accepts_a_retained_NotReady_Node_object
+--- PASS: TestWaitForScaleDown/accepts_a_retained_NotReady_Node_object (0.00s)
+=== RUN   TestWaitForScaleDown/rejects_a_Ready_scaled_Node_even_when_cordoned
+--- PASS: TestWaitForScaleDown/rejects_a_Ready_scaled_Node_even_when_cordoned (0.05s)
+=== RUN   TestWaitForScaleDown/rejects_baseline_replacement
+--- PASS: TestWaitForScaleDown/rejects_baseline_replacement (0.05s)
+=== RUN   TestWaitForScaleDown/rejects_a_cordoned_baseline_node
+--- PASS: TestWaitForScaleDown/rejects_a_cordoned_baseline_node (0.05s)
+=== RUN   TestWaitForScaleDown/rejects_an_additional_Ready_overshoot_node
+--- PASS: TestWaitForScaleDown/rejects_an_additional_Ready_overshoot_node (0.05s)
+--- PASS: TestWaitForScaleDown (0.20s)
+=== RUN   TestVerifyAutoscalerPoolCapacityRejectsDRABackedExtendedResource
+--- PASS: TestVerifyAutoscalerPoolCapacityRejectsDRABackedExtendedResource (0.00s)
+=== RUN   TestCreateBaselinePDB
+--- PASS: TestCreateBaselinePDB (0.00s)
+=== RUN   TestRobustCRDControllerOperation
+=== RUN   TestRobustCRDControllerOperation/OperatorPodsRunning
+    crd_controller_test.go:136: Verifying operator pods are Ready in namespace kubeflow-system (selector: app.kubernetes.io/name=kubeflow-trainer)...
+    crd_controller_test.go:136: PASS: 1 operator pod(s) are Ready in namespace kubeflow-system
+--- PASS: TestRobustCRDControllerOperation/OperatorPodsRunning (0.05s)
+=== RUN   TestRobustCRDControllerOperation/CRDRegistered
+    crd_controller_test.go:140: Verifying CRD trainjobs.trainer.kubeflow.org is registered and Established...
+    crd_controller_test.go:140: PASS: CRD trainjobs.trainer.kubeflow.org is registered and Established
+--- PASS: TestRobustCRDControllerOperation/CRDRegistered (0.09s)
+=== RUN   TestRobustCRDControllerOperation/WebhookOperational
+    crd_controller_test.go:144: Verifying ValidatingWebhookConfiguration validator.trainer.kubeflow.org exists...
+    crd_controller_test.go:144:   Webhook: validator.clustertrainingruntime.trainer.kubeflow.org (rules: 1, caBundle: 1208 bytes)
+    crd_controller_test.go:144:   Webhook: validator.trainingruntime.trainer.kubeflow.org (rules: 1, caBundle: 1208 bytes)
+    crd_controller_test.go:144:   Webhook: validator.trainjob.trainer.kubeflow.org (rules: 1, caBundle: 1208 bytes)
+    crd_controller_test.go:144: PASS: ValidatingWebhookConfiguration validator.trainer.kubeflow.org exists with 3 webhook(s)
+--- PASS: TestRobustCRDControllerOperation/WebhookOperational (0.05s)
+=== RUN   TestRobustCRDControllerOperation/WebhookRejectsInvalidCR
+    crd_controller_test.go:148: Submitting invalid CR to verify webhook rejection...
+    crd_controller_test.go:148: PASS: Webhook correctly rejected invalid CR: admission webhook "validator.trainjob.trainer.kubeflow.org" denied the request: spec.RuntimeRef: Invalid value: {"name":"does-not-exist-runtime","apiGroup":"trainer.kubeflow.org","kind":"ClusterTrainingRuntime"}: ClusterTrainingRuntime.trainer.kubeflow.org "does-not-exist-runtime" not found: specified clusterTrainingRuntime must be created before the TrainJob is created
+--- PASS: TestRobustCRDControllerOperation/WebhookRejectsInvalidCR (0.08s)
+=== RUN   TestRobustCRDControllerOperation/ControllerReconcilesCR
+    crd_controller_test.go:152: Verifying runtime torch-distributed exists...
+    crd_controller_test.go:152: Creating valid CR valid-cr...
+    crd_controller_test.go:152: Waiting for controller to reconcile CR valid-cr...
+    crd_controller_test.go:388:   CR condition: type=Complete, status=True, reason=AllJobsCompleted
+    crd_controller_test.go:152: PASS: Controller reconciled CR valid-cr
+    crd_controller_test.go:305: Cleaning up CR valid-cr...
+--- PASS: TestRobustCRDControllerOperation/ControllerReconcilesCR (95.21s)
+    crd_controller_test.go:130: Cleaning up namespace crd-controller-65wnr...
+--- PASS: TestRobustCRDControllerOperation (101.63s)
+=== RUN   TestVerifyCRDEstablished
+=== RUN   TestVerifyCRDEstablished/established_CRD
+--- PASS: TestVerifyCRDEstablished/established_CRD (0.00s)
+=== RUN   TestVerifyCRDEstablished/not_established_CRD
+--- PASS: TestVerifyCRDEstablished/not_established_CRD (0.00s)
+=== RUN   TestVerifyCRDEstablished/no_conditions
+--- PASS: TestVerifyCRDEstablished/no_conditions (0.00s)
+=== RUN   TestVerifyCRDEstablished/no_status
+--- PASS: TestVerifyCRDEstablished/no_status (0.00s)
+=== RUN   TestVerifyCRDEstablished/multiple_conditions_with_Established
+--- PASS: TestVerifyCRDEstablished/multiple_conditions_with_Established (0.00s)
+--- PASS: TestVerifyCRDEstablished (0.00s)
+=== RUN   TestBuildInvalidTrainJob
+--- PASS: TestBuildInvalidTrainJob (0.00s)
+=== RUN   TestBuildValidTrainJob
+--- PASS: TestBuildValidTrainJob (0.00s)
+=== RUN   TestIsAdmissionDenied
+=== RUN   TestIsAdmissionDenied/nil_error
+--- PASS: TestIsAdmissionDenied/nil_error (0.00s)
+=== RUN   TestIsAdmissionDenied/non-status_error
+--- PASS: TestIsAdmissionDenied/non-status_error (0.00s)
+=== RUN   TestIsAdmissionDenied/webhook_denial_status_error
+--- PASS: TestIsAdmissionDenied/webhook_denial_status_error (0.00s)
+=== RUN   TestIsAdmissionDenied/not_found_status_error
+--- PASS: TestIsAdmissionDenied/not_found_status_error (0.00s)
+--- PASS: TestIsAdmissionDenied (0.00s)
+=== RUN   TestAcceleratorProbeCommand
+=== RUN   TestAcceleratorProbeCommand/counts_matching_device_nodes
+--- PASS: TestAcceleratorProbeCommand/counts_matching_device_nodes (0.00s)
+=== RUN   TestAcceleratorProbeCommand/no_matching_device_nodes
+--- PASS: TestAcceleratorProbeCommand/no_matching_device_nodes (0.00s)
+--- PASS: TestAcceleratorProbeCommand (0.01s)
+=== RUN   TestLogsContainExactLine
+=== RUN   TestLogsContainExactLine/exact_count
+--- PASS: TestLogsContainExactLine/exact_count (0.00s)
+=== RUN   TestLogsContainExactLine/surrounding_whitespace
+--- PASS: TestLogsContainExactLine/surrounding_whitespace (0.00s)
+=== RUN   TestLogsContainExactLine/over-allocation_is_not_a_substring_match
+--- PASS: TestLogsContainExactLine/over-allocation_is_not_a_substring_match (0.00s)
+=== RUN   TestLogsContainExactLine/different_count
+--- PASS: TestLogsContainExactLine/different_count (0.00s)
+=== RUN   TestLogsContainExactLine/missing_result
+--- PASS: TestLogsContainExactLine/missing_result (0.00s)
+--- PASS: TestLogsContainExactLine (0.00s)
+=== RUN   TestAcceleratorDriverRuntimeManagement
+    util_test.go:406: Checking environment: Found ResourceSlice: 00000-gpu.nvidia.com-ip-10-0-144-0.eu-north-1.compute.inter9hdj (Node: ip-10-0-144-0.eu-north-1.compute.internal, Driver: gpu.nvidia.com, Devices: 1)
+    util_test.go:311: Auto-detected allocation mode: dra
+    driver_runtime_management_test.go:172: Accelerator driver & runtime management test running with allocation mode: dra
+    util_test.go:750: Waiting for Pod driver-runtime-probe-pod to be running...
+=== RUN   TestAcceleratorDriverRuntimeManagement/VerifiableMechanismExposed
+    driver_runtime_management_test.go:202: PASS: node ip-10-0-144-0.eu-north-1.compute.internal advertises driver version "570.211.1" via dra [driverVersion]
+--- PASS: TestAcceleratorDriverRuntimeManagement/VerifiableMechanismExposed (0.11s)
+=== RUN   TestAcceleratorDriverRuntimeManagement/DriverAndRuntimeCompatibility
+    driver_runtime_management_test.go:215: PASS: container runtime configuration and accelerator driver verified on node ip-10-0-144-0.eu-north-1.compute.internal (observed driver=570.211.01; advertised via dra: "570.211.1")
+--- PASS: TestAcceleratorDriverRuntimeManagement/DriverAndRuntimeCompatibility (0.06s)
+    driver_runtime_management_test.go:176: Cleaning up namespace ai-conformance-driver-runtime-fbhd2...
+--- PASS: TestAcceleratorDriverRuntimeManagement (47.67s)
+=== RUN   TestInspectPlatformDriverRuntimeMechanism
+=== RUN   TestInspectPlatformDriverRuntimeMechanism/dra:_driver_version_comes_from_ResourceSlice_attributes
+--- PASS: TestInspectPlatformDriverRuntimeMechanism/dra:_driver_version_comes_from_ResourceSlice_attributes (0.00s)
+=== RUN   TestInspectPlatformDriverRuntimeMechanism/dra:_missing_driver_attribute_falls_back_to_node_labels_and_warns
+--- PASS: TestInspectPlatformDriverRuntimeMechanism/dra:_missing_driver_attribute_falls_back_to_node_labels_and_warns (0.00s)
+=== RUN   TestInspectPlatformDriverRuntimeMechanism/dra:_no_usable_devices_on_the_node_is_an_environment_error
+--- PASS: TestInspectPlatformDriverRuntimeMechanism/dra:_no_usable_devices_on_the_node_is_an_environment_error (0.00s)
+=== RUN   TestInspectPlatformDriverRuntimeMechanism/dra:_ResourceSlice_list_failure_is_an_error
+--- PASS: TestInspectPlatformDriverRuntimeMechanism/dra:_ResourceSlice_list_failure_is_an_error (0.00s)
+=== RUN   TestInspectPlatformDriverRuntimeMechanism/dra:_only_the_highest_pool_generation_is_consulted
+--- PASS: TestInspectPlatformDriverRuntimeMechanism/dra:_only_the_highest_pool_generation_is_consulted (0.00s)
+=== RUN   TestInspectPlatformDriverRuntimeMechanism/dra:_per-device_node_selection_only_consults_this_node's_devices
+--- PASS: TestInspectPlatformDriverRuntimeMechanism/dra:_per-device_node_selection_only_consults_this_node's_devices (0.00s)
+=== RUN   TestInspectPlatformDriverRuntimeMechanism/device-plugin:_driver_version_comes_from_node_labels
+--- PASS: TestInspectPlatformDriverRuntimeMechanism/device-plugin:_driver_version_comes_from_node_labels (0.00s)
+=== RUN   TestInspectPlatformDriverRuntimeMechanism/device-plugin:_node_annotations_are_accepted
+--- PASS: TestInspectPlatformDriverRuntimeMechanism/device-plugin:_node_annotations_are_accepted (0.00s)
+=== RUN   TestInspectPlatformDriverRuntimeMechanism/device-plugin:_DRA_attributes_are_preferred_over_node_labels
+--- PASS: TestInspectPlatformDriverRuntimeMechanism/device-plugin:_DRA_attributes_are_preferred_over_node_labels (0.00s)
+=== RUN   TestInspectPlatformDriverRuntimeMechanism/device-plugin:_no_version_metadata_warns
+--- PASS: TestInspectPlatformDriverRuntimeMechanism/device-plugin:_no_version_metadata_warns (0.00s)
+=== RUN   TestInspectPlatformDriverRuntimeMechanism/device-plugin:_DRA_API_not_served_falls_back_quietly
+--- PASS: TestInspectPlatformDriverRuntimeMechanism/device-plugin:_DRA_API_not_served_falls_back_quietly (0.00s)
+--- PASS: TestInspectPlatformDriverRuntimeMechanism (0.00s)
+=== RUN   TestVersionsCompatible
+=== RUN   TestVersionsCompatible/"580.65.06"_vs_"580.65.06"
+--- PASS: TestVersionsCompatible/"580.65.06"_vs_"580.65.06" (0.00s)
+=== RUN   TestVersionsCompatible/"580.65.6"_vs_"580.65.06"
+--- PASS: TestVersionsCompatible/"580.65.6"_vs_"580.65.06" (0.00s)
+=== RUN   TestVersionsCompatible/"580.65"_vs_"580.65.06"
+--- PASS: TestVersionsCompatible/"580.65"_vs_"580.65.06" (0.00s)
+=== RUN   TestVersionsCompatible/"580"_vs_"580.65.06"
+--- PASS: TestVersionsCompatible/"580"_vs_"580.65.06" (0.00s)
+=== RUN   TestVersionsCompatible/"v580.65.06"_vs_"580.65.06"
+--- PASS: TestVersionsCompatible/"v580.65.06"_vs_"580.65.06" (0.00s)
+=== RUN   TestVersionsCompatible/"580.65.06-rc1"_vs_"580.65.06"
+--- PASS: TestVersionsCompatible/"580.65.06-rc1"_vs_"580.65.06" (0.00s)
+=== RUN   TestVersionsCompatible/"550.54.14"_vs_"580.65.06"
+--- PASS: TestVersionsCompatible/"550.54.14"_vs_"580.65.06" (0.00s)
+=== RUN   TestVersionsCompatible/"580.65.07"_vs_"580.65.06"
+--- PASS: TestVersionsCompatible/"580.65.07"_vs_"580.65.06" (0.00s)
+=== RUN   TestVersionsCompatible/"N/A"_vs_"580.65.06"
+--- PASS: TestVersionsCompatible/"N/A"_vs_"580.65.06" (0.00s)
+=== RUN   TestVersionsCompatible/"N/A"_vs_"n/a"
+--- PASS: TestVersionsCompatible/"N/A"_vs_"n/a" (0.00s)
+=== RUN   TestVersionsCompatible/""_vs_""
+--- PASS: TestVersionsCompatible/""_vs_"" (0.00s)
+=== RUN   TestVersionsCompatible/""_vs_"580.65.06"
+--- PASS: TestVersionsCompatible/""_vs_"580.65.06" (0.00s)
+--- PASS: TestVersionsCompatible (0.00s)
+=== RUN   TestParseDriverRuntimeProbeLogs
+=== RUN   TestParseDriverRuntimeProbeLogs/complete_output
+--- PASS: TestParseDriverRuntimeProbeLogs/complete_output (0.00s)
+=== RUN   TestParseDriverRuntimeProbeLogs/partial_output_is_incomplete
+--- PASS: TestParseDriverRuntimeProbeLogs/partial_output_is_incomplete (0.00s)
+=== RUN   TestParseDriverRuntimeProbeLogs/empty_output_is_incomplete
+--- PASS: TestParseDriverRuntimeProbeLogs/empty_output_is_incomplete (0.00s)
+--- PASS: TestParseDriverRuntimeProbeLogs (0.00s)
+=== RUN   TestVerifyDriverRuntimeCompatibility
+=== RUN   TestVerifyDriverRuntimeCompatibility/healthy_stack_matches_advertised_version
+--- PASS: TestVerifyDriverRuntimeCompatibility/healthy_stack_matches_advertised_version (0.00s)
+=== RUN   TestVerifyDriverRuntimeCompatibility/no_advertised_version_skips_the_cross-check
+--- PASS: TestVerifyDriverRuntimeCompatibility/no_advertised_version_skips_the_cross-check (0.00s)
+=== RUN   TestVerifyDriverRuntimeCompatibility/wrong_device_count
+--- PASS: TestVerifyDriverRuntimeCompatibility/wrong_device_count (0.00s)
+=== RUN   TestVerifyDriverRuntimeCompatibility/missing_device_count
+--- PASS: TestVerifyDriverRuntimeCompatibility/missing_device_count (0.00s)
+=== RUN   TestVerifyDriverRuntimeCompatibility/tools_not_injected
+--- PASS: TestVerifyDriverRuntimeCompatibility/tools_not_injected (0.00s)
+=== RUN   TestVerifyDriverRuntimeCompatibility/driver_not_functional
+--- PASS: TestVerifyDriverRuntimeCompatibility/driver_not_functional (0.00s)
+=== RUN   TestVerifyDriverRuntimeCompatibility/driver_version_mismatch
+--- PASS: TestVerifyDriverRuntimeCompatibility/driver_version_mismatch (0.00s)
+--- PASS: TestVerifyDriverRuntimeCompatibility (0.00s)
+=== RUN   TestNVIDIADriverProbeScript
+=== RUN   TestNVIDIADriverProbeScript/healthy_driver_stack
+--- PASS: TestNVIDIADriverProbeScript/healthy_driver_stack (0.01s)
+=== RUN   TestNVIDIADriverProbeScript/NVML_failure_is_not_a_functional_driver
+--- PASS: TestNVIDIADriverProbeScript/NVML_failure_is_not_a_functional_driver (0.01s)
+=== RUN   TestNVIDIADriverProbeScript/no_accelerator_devices
+--- PASS: TestNVIDIADriverProbeScript/no_accelerator_devices (0.00s)
+=== RUN   TestNVIDIADriverProbeScript/nvidia-smi_not_injected
+--- PASS: TestNVIDIADriverProbeScript/nvidia-smi_not_injected (0.00s)
+--- PASS: TestNVIDIADriverProbeScript (0.03s)
+=== RUN   TestGangScheduling
+=== RUN   TestGangScheduling/PositiveGangScheduling
+    gang_scheduling_test.go:71: Creating positive test job pos-job...
+    gang_scheduling_test.go:158: Waiting for positive job pos-job to complete...
+    gang_scheduling_test.go:180: Verifying scheduling evidence for completed job pos-job...
+    gang_scheduling_test.go:215:   Pod pos-job-rmbbv: schedulerName=default-scheduler, nodeName=ip-10-0-220-29.eu-north-1.compute.internal, phase=Succeeded
+    gang_scheduling_test.go:215:   Pod pos-job-tnpcq: schedulerName=default-scheduler, nodeName=ip-10-0-186-163.eu-north-1.compute.internal, phase=Succeeded
+    gang_scheduling_test.go:219: Positive job pos-job completed with 2 pods verified
+--- PASS: TestGangScheduling/PositiveGangScheduling (12.28s)
+=== RUN   TestGangScheduling/NegativeGangScheduling
+    gang_scheduling_test.go:92: Creating negative test job neg-job...
+    gang_scheduling_test.go:225: Verifying negative job neg-job remains suspended or pending without partial pods for 30s...
+    gang_scheduling_test.go:257: Negative job neg-job successfully remained suspended or pending with 0 bound pods throughout the 30s verification window.
+--- PASS: TestGangScheduling/NegativeGangScheduling (30.14s)
+--- PASS: TestGangScheduling (42.43s)
+=== RUN   TestApplyGangSchedulerAdapter
+=== RUN   TestApplyGangSchedulerAdapter/kueue_is_a_no-op
+--- PASS: TestApplyGangSchedulerAdapter/kueue_is_a_no-op (0.00s)
+=== RUN   TestApplyGangSchedulerAdapter/empty_string_returns_error
+--- PASS: TestApplyGangSchedulerAdapter/empty_string_returns_error (0.00s)
+=== RUN   TestApplyGangSchedulerAdapter/invalid_name_returns_error
+--- PASS: TestApplyGangSchedulerAdapter/invalid_name_returns_error (0.00s)
+--- PASS: TestApplyGangSchedulerAdapter (0.00s)
+=== RUN   TestApplyVolcanoAdapter
+    gang_scheduling_unit_test.go:95: Applying Volcano adapter for job test-volcano-job...
+    gang_scheduling_test.go:330: Cleaning up Volcano PodGroup test-volcano-job...
+--- PASS: TestApplyVolcanoAdapter (0.00s)
+=== RUN   TestGatewayAPIInference
+    gateway_api_inference_test.go:104: Using GatewayClass giantswarm-default from -gateway-api-class
+    gateway_api_inference_test.go:128: Deploying two inference backends...
+    gateway_api_inference_test.go:137: Creating the Gateway and HTTPRoute...
+    gateway_api_inference_test.go:167: Waiting up to 10m0s for the Gateway to be Programmed, the HTTPRoute Accepted and traffic routed...
+    gateway_api_inference_test.go:176: Gateway address: k8s-envoygat-envoygat-4a4e682133-fb47f1006b8d8271.elb.eu-north-1.amazonaws.com
+    gateway_api_inference_test.go:178: Sending header-matched and weighted traffic through the Gateway...
+    gateway_api_inference_test.go:188: Header-matched requests: map[model-v1:0 model-v2:20 other:0]
+    gateway_api_inference_test.go:196: Weighted traffic split 70/30 within 5%: [map[model-v1:352 model-v2:148 other:0]]
+    gateway_api_inference_test.go:123: Cleaning up namespace gateway-api-ctgd5...
+--- PASS: TestGatewayAPIInference (276.19s)
+=== RUN   TestGatewayAPIServed
+--- PASS: TestGatewayAPIServed (0.00s)
+=== RUN   TestSelectGatewayClass
+=== RUN   TestSelectGatewayClass/none
+--- PASS: TestSelectGatewayClass/none (0.00s)
+=== RUN   TestSelectGatewayClass/none_accepted
+--- PASS: TestSelectGatewayClass/none_accepted (0.00s)
+=== RUN   TestSelectGatewayClass/first_accepted_by_name
+--- PASS: TestSelectGatewayClass/first_accepted_by_name (0.00s)
+=== RUN   TestSelectGatewayClass/configured_accepted
+--- PASS: TestSelectGatewayClass/configured_accepted (0.00s)
+=== RUN   TestSelectGatewayClass/configured_not_accepted
+--- PASS: TestSelectGatewayClass/configured_not_accepted (0.00s)
+=== RUN   TestSelectGatewayClass/configured_missing
+--- PASS: TestSelectGatewayClass/configured_missing (0.00s)
+--- PASS: TestSelectGatewayClass (0.00s)
+=== RUN   TestGatewayStatusHelpers
+--- PASS: TestGatewayStatusHelpers (0.00s)
+=== RUN   TestBuildHTTPRoute
+--- PASS: TestBuildHTTPRoute (0.00s)
+=== RUN   TestBuildGatewayAPIProbe
+--- PASS: TestBuildGatewayAPIProbe (0.00s)
+=== RUN   TestParseGatewayProbeLogs
+--- PASS: TestParseGatewayProbeLogs (0.00s)
+=== RUN   TestCheckWeightedRounds
+=== RUN   TestCheckWeightedRounds/exact
+--- PASS: TestCheckWeightedRounds/exact (0.00s)
+=== RUN   TestCheckWeightedRounds/edge_of_tolerance
+--- PASS: TestCheckWeightedRounds/edge_of_tolerance (0.00s)
+=== RUN   TestCheckWeightedRounds/even_split
+--- PASS: TestCheckWeightedRounds/even_split (0.00s)
+=== RUN   TestCheckWeightedRounds/all_to_one_backend
+--- PASS: TestCheckWeightedRounds/all_to_one_backend (0.00s)
+=== RUN   TestCheckWeightedRounds/failed_requests
+--- PASS: TestCheckWeightedRounds/failed_requests (0.00s)
+=== RUN   TestCheckWeightedRounds/no_traffic
+--- PASS: TestCheckWeightedRounds/no_traffic (0.00s)
+=== RUN   TestCheckWeightedRounds/retry_passes
+--- PASS: TestCheckWeightedRounds/retry_passes (0.00s)
+--- PASS: TestCheckWeightedRounds (0.00s)
+=== RUN   TestGatewayAPIBudget
+=== RUN   TestGatewayAPIBudget/ample_time
+--- PASS: TestGatewayAPIBudget/ample_time (0.00s)
+=== RUN   TestGatewayAPIBudget/capped
+--- PASS: TestGatewayAPIBudget/capped (0.00s)
+=== RUN   TestGatewayAPIBudget/capped_after_Pods_started
+--- PASS: TestGatewayAPIBudget/capped_after_Pods_started (0.00s)
+=== RUN   TestGatewayAPIBudget/only_overhead_left
+--- PASS: TestGatewayAPIBudget/only_overhead_left (0.00s)
+--- PASS: TestGatewayAPIBudget (0.00s)
+=== RUN   TestHPAAutoscaling
+    hpa_autoscaling_test.go:116: HPA autoscaling test is not configured; if the platform does not support the HorizontalPodAutoscaler, mark pod_autoscaling N/A, otherwise configure the custom metrics pipeline described in test/README.md and set -hpa-custom-metric-name
+--- SKIP: TestHPAAutoscaling (0.00s)
+=== RUN   TestNewHPAConfig
+=== RUN   TestNewHPAConfig/valid_defaults
+--- PASS: TestNewHPAConfig/valid_defaults (0.00s)
+=== RUN   TestNewHPAConfig/zero_stabilization
+--- PASS: TestNewHPAConfig/zero_stabilization (0.00s)
+=== RUN   TestNewHPAConfig/empty_metric_name
+--- PASS: TestNewHPAConfig/empty_metric_name (0.00s)
+=== RUN   TestNewHPAConfig/empty_image
+--- PASS: TestNewHPAConfig/empty_image (0.00s)
+=== RUN   TestNewHPAConfig/max_replicas_below_2
+--- PASS: TestNewHPAConfig/max_replicas_below_2 (0.00s)
+=== RUN   TestNewHPAConfig/max_replicas_above_100
+--- PASS: TestNewHPAConfig/max_replicas_above_100 (0.00s)
+=== RUN   TestNewHPAConfig/zero_metric_timeout
+--- PASS: TestNewHPAConfig/zero_metric_timeout (0.00s)
+=== RUN   TestNewHPAConfig/zero_scale-up_timeout
+--- PASS: TestNewHPAConfig/zero_scale-up_timeout (0.00s)
+=== RUN   TestNewHPAConfig/zero_scale-down_timeout
+--- PASS: TestNewHPAConfig/zero_scale-down_timeout (0.00s)
+=== RUN   TestNewHPAConfig/negative_stabilization
+--- PASS: TestNewHPAConfig/negative_stabilization (0.00s)
+=== RUN   TestNewHPAConfig/fractional_stabilization
+--- PASS: TestNewHPAConfig/fractional_stabilization (0.00s)
+=== RUN   TestNewHPAConfig/stabilization_above_API_limit
+--- PASS: TestNewHPAConfig/stabilization_above_API_limit (0.00s)
+=== RUN   TestNewHPAConfig/stabilization_not_shorter_than_timeout
+--- PASS: TestNewHPAConfig/stabilization_not_shorter_than_timeout (0.00s)
+=== RUN   TestNewHPAConfig/malformed_annotation
+--- PASS: TestNewHPAConfig/malformed_annotation (0.00s)
+=== RUN   TestNewHPAConfig/invalid_annotation_key
+--- PASS: TestNewHPAConfig/invalid_annotation_key (0.00s)
+=== RUN   TestNewHPAConfig/duplicate_annotation_key
+--- PASS: TestNewHPAConfig/duplicate_annotation_key (0.00s)
+--- PASS: TestNewHPAConfig (0.00s)
+=== RUN   TestParseHPAPodAnnotations
+--- PASS: TestParseHPAPodAnnotations (0.00s)
+=== RUN   TestBuildHPADeployment
+=== RUN   TestBuildHPADeployment/device-plugin
+--- PASS: TestBuildHPADeployment/device-plugin (0.00s)
+=== RUN   TestBuildHPADeployment/dra
+--- PASS: TestBuildHPADeployment/dra (0.00s)
+--- PASS: TestBuildHPADeployment (0.00s)
+=== RUN   TestHPAWorkloadImageDefault
+--- PASS: TestHPAWorkloadImageDefault (0.00s)
+=== RUN   TestBuildHPA
+--- PASS: TestBuildHPA (0.00s)
+=== RUN   TestHPAWorkloadCommand
+=== RUN   TestHPAWorkloadCommand/0_devices
+--- PASS: TestHPAWorkloadCommand/0_devices (0.00s)
+=== RUN   TestHPAWorkloadCommand/1_devices
+--- PASS: TestHPAWorkloadCommand/1_devices (0.00s)
+=== RUN   TestHPAWorkloadCommand/2_devices
+--- PASS: TestHPAWorkloadCommand/2_devices (0.00s)
+--- PASS: TestHPAWorkloadCommand (0.01s)
+=== RUN   TestHPAMetricServer
+    hpa_autoscaling_unit_test.go:296: python3 is not installed; the metric server is exercised only by the cluster test
+--- SKIP: TestHPAMetricServer (0.00s)
+=== RUN   TestSetHPAMetricValue
+=== RUN   TestSetHPAMetricValue/updates_the_value_and_retries_conflicts
+--- PASS: TestSetHPAMetricValue/updates_the_value_and_retries_conflicts (0.01s)
+=== RUN   TestSetHPAMetricValue/missing_ConfigMap_fails
+--- PASS: TestSetHPAMetricValue/missing_ConfigMap_fails (0.00s)
+=== RUN   TestSetHPAMetricValue/update_cut_off_by_the_deadline_fails
+--- PASS: TestSetHPAMetricValue/update_cut_off_by_the_deadline_fails (0.05s)
+--- PASS: TestSetHPAMetricValue (0.06s)
+=== RUN   TestCheckHPAMetricSamples
+=== RUN   TestCheckHPAMetricSamples/v1beta2_current_samples
+--- PASS: TestCheckHPAMetricSamples/v1beta2_current_samples (0.00s)
+=== RUN   TestCheckHPAMetricSamples/v1beta1_current_samples
+--- PASS: TestCheckHPAMetricSamples/v1beta1_current_samples (0.00s)
+=== RUN   TestCheckHPAMetricSamples/milli_quantities_compare_by_value
+--- PASS: TestCheckHPAMetricSamples/milli_quantities_compare_by_value (0.00s)
+=== RUN   TestCheckHPAMetricSamples/samples_for_other_Pods_are_ignored
+--- PASS: TestCheckHPAMetricSamples/samples_for_other_Pods_are_ignored (0.00s)
+=== RUN   TestCheckHPAMetricSamples/identical_duplicates_are_accepted
+--- PASS: TestCheckHPAMetricSamples/identical_duplicates_are_accepted (0.00s)
+=== RUN   TestCheckHPAMetricSamples/missing_Pod
+--- PASS: TestCheckHPAMetricSamples/missing_Pod (0.00s)
+=== RUN   TestCheckHPAMetricSamples/empty_list
+--- PASS: TestCheckHPAMetricSamples/empty_list (0.00s)
+=== RUN   TestCheckHPAMetricSamples/stale_value_from_previous_phase
+--- PASS: TestCheckHPAMetricSamples/stale_value_from_previous_phase (0.00s)
+=== RUN   TestCheckHPAMetricSamples/conflicting_duplicates
+--- PASS: TestCheckHPAMetricSamples/conflicting_duplicates (0.00s)
+=== RUN   TestCheckHPAMetricSamples/wrong_metric_name
+--- PASS: TestCheckHPAMetricSamples/wrong_metric_name (0.00s)
+=== RUN   TestCheckHPAMetricSamples/wrong_namespace
+--- PASS: TestCheckHPAMetricSamples/wrong_namespace (0.00s)
+=== RUN   TestCheckHPAMetricSamples/non-Pod_object
+--- PASS: TestCheckHPAMetricSamples/non-Pod_object (0.00s)
+=== RUN   TestCheckHPAMetricSamples/malformed_response
+--- PASS: TestCheckHPAMetricSamples/malformed_response (0.00s)
+--- PASS: TestCheckHPAMetricSamples (0.00s)
+=== RUN   TestReadHPAPodMetrics
+=== RUN   TestReadHPAPodMetrics/queries_the_given_version_for_the_workload_selector
+--- PASS: TestReadHPAPodMetrics/queries_the_given_version_for_the_workload_selector (0.00s)
+=== RUN   TestReadHPAPodMetrics/queries_only_the_resolved_version
+--- PASS: TestReadHPAPodMetrics/queries_only_the_resolved_version (0.00s)
+=== RUN   TestReadHPAPodMetrics/keeps_the_adapter's_error
+--- PASS: TestReadHPAPodMetrics/keeps_the_adapter's_error (0.00s)
+--- PASS: TestReadHPAPodMetrics (0.00s)
+=== RUN   TestWaitForMetric
+=== RUN   TestWaitForMetric/waits_through_NotFound_and_stale_samples_until_current
+--- PASS: TestWaitForMetric/waits_through_NotFound_and_stale_samples_until_current (0.01s)
+=== RUN   TestWaitForMetric/times_out_on_stale_samples_and_reports_them
+--- PASS: TestWaitForMetric/times_out_on_stale_samples_and_reports_them (0.10s)
+=== RUN   TestWaitForMetric/retries_client-side_errors_until_the_deadline
+--- PASS: TestWaitForMetric/retries_client-side_errors_until_the_deadline (0.20s)
+=== RUN   TestWaitForMetric/fails_fast_on_a_permanent_API_error
+--- PASS: TestWaitForMetric/fails_fast_on_a_permanent_API_error (0.00s)
+--- PASS: TestWaitForMetric (0.31s)
+=== RUN   TestResolveCustomMetricsVersion
+=== RUN   TestResolveCustomMetricsVersion/only_v1beta2
+--- PASS: TestResolveCustomMetricsVersion/only_v1beta2 (0.00s)
+=== RUN   TestResolveCustomMetricsVersion/only_v1beta1
+--- PASS: TestResolveCustomMetricsVersion/only_v1beta1 (0.00s)
+=== RUN   TestResolveCustomMetricsVersion/preferred_v1beta2
+--- PASS: TestResolveCustomMetricsVersion/preferred_v1beta2 (0.00s)
+=== RUN   TestResolveCustomMetricsVersion/preferred_v1beta1_is_what_the_HPA_reads
+--- PASS: TestResolveCustomMetricsVersion/preferred_v1beta1_is_what_the_HPA_reads (0.00s)
+=== RUN   TestResolveCustomMetricsVersion/unsupported_preferred_version_falls_back_to_a_listed_supported_one
+--- PASS: TestResolveCustomMetricsVersion/unsupported_preferred_version_falls_back_to_a_listed_supported_one (0.00s)
+=== RUN   TestResolveCustomMetricsVersion/only_unsupported_versions
+--- PASS: TestResolveCustomMetricsVersion/only_unsupported_versions (0.00s)
+=== RUN   TestResolveCustomMetricsVersion/not_served
+--- PASS: TestResolveCustomMetricsVersion/not_served (0.00s)
+=== RUN   TestResolveCustomMetricsVersion/preferred_version_that_is_not_listed_first
+--- PASS: TestResolveCustomMetricsVersion/preferred_version_that_is_not_listed_first (0.00s)
+=== RUN   TestResolveCustomMetricsVersion/registered_group_without_an_available_version
+--- PASS: TestResolveCustomMetricsVersion/registered_group_without_an_available_version (0.00s)
+=== RUN   TestResolveCustomMetricsVersion/unavailable_adapter_is_not_treated_as_absent
+--- PASS: TestResolveCustomMetricsVersion/unavailable_adapter_is_not_treated_as_absent (0.00s)
+--- PASS: TestResolveCustomMetricsVersion (0.00s)
+=== RUN   TestHPAFailureMessage
+--- PASS: TestHPAFailureMessage (0.00s)
+=== RUN   TestHPAPhaseFailure
+=== RUN   TestHPAPhaseFailure/HPA_reads_the_metric_but_does_not_scale
+--- PASS: TestHPAPhaseFailure/HPA_reads_the_metric_but_does_not_scale (0.00s)
+=== RUN   TestHPAPhaseFailure/HPA_cannot_read_the_metric
+--- PASS: TestHPAPhaseFailure/HPA_cannot_read_the_metric (0.00s)
+=== RUN   TestHPAPhaseFailure/HPA_rejects_its_target
+--- PASS: TestHPAPhaseFailure/HPA_rejects_its_target (0.00s)
+=== RUN   TestHPAPhaseFailure/HPA_never_observed
+--- PASS: TestHPAPhaseFailure/HPA_never_observed (0.00s)
+=== RUN   TestHPAPhaseFailure/HPA_cannot_update_the_scale
+--- PASS: TestHPAPhaseFailure/HPA_cannot_update_the_scale (0.00s)
+=== RUN   TestHPAPhaseFailure/already_an_environment_error
+--- PASS: TestHPAPhaseFailure/already_an_environment_error (0.00s)
+--- PASS: TestHPAPhaseFailure (0.00s)
+=== RUN   TestHPAPodPrerequisiteProblems
+=== RUN   TestHPAPodPrerequisiteProblems/unschedulable
+--- PASS: TestHPAPodPrerequisiteProblems/unschedulable (0.00s)
+=== RUN   TestHPAPodPrerequisiteProblems/image_pull_failure
+--- PASS: TestHPAPodPrerequisiteProblems/image_pull_failure (0.00s)
+=== RUN   TestHPAPodPrerequisiteProblems/container_cannot_be_created
+--- PASS: TestHPAPodPrerequisiteProblems/container_cannot_be_created (0.00s)
+=== RUN   TestHPAPodPrerequisiteProblems/startup_check_failed,_crash_looping
+--- PASS: TestHPAPodPrerequisiteProblems/startup_check_failed,_crash_looping (0.00s)
+=== RUN   TestHPAPodPrerequisiteProblems/image_without_the_workload's_interpreter
+--- PASS: TestHPAPodPrerequisiteProblems/image_without_the_workload's_interpreter (0.00s)
+=== RUN   TestHPAPodPrerequisiteProblems/crash_looping_with_no_recorded_exit
+--- PASS: TestHPAPodPrerequisiteProblems/crash_looping_with_no_recorded_exit (0.00s)
+=== RUN   TestHPAPodPrerequisiteProblems/restarted_earlier,_running_now
+--- PASS: TestHPAPodPrerequisiteProblems/restarted_earlier,_running_now (0.00s)
+=== RUN   TestHPAPodPrerequisiteProblems/healthy
+--- PASS: TestHPAPodPrerequisiteProblems/healthy (0.00s)
+=== RUN   TestHPAPodPrerequisiteProblems/rejected_at_admission
+--- PASS: TestHPAPodPrerequisiteProblems/rejected_at_admission (0.00s)
+=== RUN   TestHPAPodPrerequisiteProblems/evicted
+--- PASS: TestHPAPodPrerequisiteProblems/evicted (0.00s)
+=== RUN   TestHPAPodPrerequisiteProblems/being_deleted
+--- PASS: TestHPAPodPrerequisiteProblems/being_deleted (0.00s)
+--- PASS: TestHPAPodPrerequisiteProblems (0.00s)
+=== RUN   TestWaitForStateClassification
+=== RUN   TestWaitForStateClassification/permanent_API_error
+--- PASS: TestWaitForStateClassification/permanent_API_error (0.00s)
+=== RUN   TestWaitForStateClassification/API_never_reachable
+--- PASS: TestWaitForStateClassification/API_never_reachable (0.05s)
+=== RUN   TestWaitForStateClassification/permanent_API_error_after_an_observation
+--- PASS: TestWaitForStateClassification/permanent_API_error_after_an_observation (0.00s)
+=== RUN   TestWaitForStateClassification/prolonged_API_outage_after_an_observation
+--- PASS: TestWaitForStateClassification/prolonged_API_outage_after_an_observation (1.00s)
+=== RUN   TestWaitForStateClassification/brief_API_outage,_then_observed_failing_until_the_deadline
+--- PASS: TestWaitForStateClassification/brief_API_outage,_then_observed_failing_until_the_deadline (0.10s)
+=== RUN   TestWaitForStateClassification/retryable_API_errors_inside_the_check_are_not_observations
+--- PASS: TestWaitForStateClassification/retryable_API_errors_inside_the_check_are_not_observations (1.00s)
+=== RUN   TestWaitForStateClassification/deadline_expiring_during_a_request
+--- PASS: TestWaitForStateClassification/deadline_expiring_during_a_request (0.10s)
+=== RUN   TestWaitForStateClassification/recovers_from_a_retryable_API_error
+--- PASS: TestWaitForStateClassification/recovers_from_a_retryable_API_error (0.00s)
+=== RUN   TestWaitForStateClassification/observed_but_never_in_the_wanted_state
+--- PASS: TestWaitForStateClassification/observed_but_never_in_the_wanted_state (0.05s)
+--- PASS: TestWaitForStateClassification (2.31s)
+=== RUN   TestCheckHPAScaledTo
+=== RUN   TestCheckHPAScaledTo/scaled_up
+--- PASS: TestCheckHPAScaledTo/scaled_up (0.00s)
+=== RUN   TestCheckHPAScaledTo/scaled_down
+--- PASS: TestCheckHPAScaledTo/scaled_down (0.00s)
+=== RUN   TestCheckHPAScaledTo/HPA_missing
+--- PASS: TestCheckHPAScaledTo/HPA_missing (0.00s)
+=== RUN   TestCheckHPAScaledTo/observedGeneration_unset,_as_released_HPA_controllers_leave_it
+--- PASS: TestCheckHPAScaledTo/observedGeneration_unset,_as_released_HPA_controllers_leave_it (0.00s)
+=== RUN   TestCheckHPAScaledTo/HPA_status_reports_an_older_generation
+--- PASS: TestCheckHPAScaledTo/HPA_status_reports_an_older_generation (0.00s)
+=== RUN   TestCheckHPAScaledTo/ScalingActive_false
+--- PASS: TestCheckHPAScaledTo/ScalingActive_false (0.00s)
+=== RUN   TestCheckHPAScaledTo/ScalingActive_missing
+--- PASS: TestCheckHPAScaledTo/ScalingActive_missing (0.00s)
+=== RUN   TestCheckHPAScaledTo/metric_missing_from_HPA_status
+--- PASS: TestCheckHPAScaledTo/metric_missing_from_HPA_status (0.00s)
+=== RUN   TestCheckHPAScaledTo/scale-down_with_another_phase's_below-target_average
+--- PASS: TestCheckHPAScaledTo/scale-down_with_another_phase's_below-target_average (0.00s)
+=== RUN   TestCheckHPAScaledTo/scale-up_with_an_above-target_average_that_is_not_the_phase's
+--- PASS: TestCheckHPAScaledTo/scale-up_with_an_above-target_average_that_is_not_the_phase's (0.00s)
+=== RUN   TestCheckHPAScaledTo/equal_quantities_in_other_units_match
+--- PASS: TestCheckHPAScaledTo/equal_quantities_in_other_units_match (0.00s)
+=== RUN   TestCheckHPAScaledTo/metric_not_above_target_on_scale-up
+--- PASS: TestCheckHPAScaledTo/metric_not_above_target_on_scale-up (0.00s)
+=== RUN   TestCheckHPAScaledTo/metric_not_below_target_on_scale-down
+--- PASS: TestCheckHPAScaledTo/metric_not_below_target_on_scale-down (0.00s)
+=== RUN   TestCheckHPAScaledTo/HPA_desired_replicas_differ
+--- PASS: TestCheckHPAScaledTo/HPA_desired_replicas_differ (0.00s)
+=== RUN   TestCheckHPAScaledTo/HPA_current_replicas_differ
+--- PASS: TestCheckHPAScaledTo/HPA_current_replicas_differ (0.00s)
+=== RUN   TestCheckHPAScaledTo/Deployment_spec_not_scaled
+--- PASS: TestCheckHPAScaledTo/Deployment_spec_not_scaled (0.00s)
+=== RUN   TestCheckHPAScaledTo/Deployment_status_stale
+--- PASS: TestCheckHPAScaledTo/Deployment_status_stale (0.00s)
+=== RUN   TestCheckHPAScaledTo/Deployment_not_ready
+--- PASS: TestCheckHPAScaledTo/Deployment_not_ready (0.00s)
+=== RUN   TestCheckHPAScaledTo/HPA_scaled_but_new_Pod_missing
+--- PASS: TestCheckHPAScaledTo/HPA_scaled_but_new_Pod_missing (0.00s)
+=== RUN   TestCheckHPAScaledTo/extra_Pod
+--- PASS: TestCheckHPAScaledTo/extra_Pod (0.00s)
+=== RUN   TestCheckHPAScaledTo/Pod_pending
+--- PASS: TestCheckHPAScaledTo/Pod_pending (0.00s)
+=== RUN   TestCheckHPAScaledTo/Pod_running_but_not_ready
+--- PASS: TestCheckHPAScaledTo/Pod_running_but_not_ready (0.00s)
+--- PASS: TestCheckHPAScaledTo (0.00s)
+=== RUN   TestCheckHPADecided
+=== RUN   TestCheckHPADecided/held
+--- PASS: TestCheckHPADecided/held (0.00s)
+=== RUN   TestCheckHPADecided/Pod_evicted_during_the_window
+--- PASS: TestCheckHPADecided/Pod_evicted_during_the_window (0.00s)
+=== RUN   TestCheckHPADecided/HPA_decided_to_scale
+--- PASS: TestCheckHPADecided/HPA_decided_to_scale (0.00s)
+=== RUN   TestCheckHPADecided/Deployment_scaled
+--- PASS: TestCheckHPADecided/Deployment_scaled (0.00s)
+=== RUN   TestCheckHPADecided/HPA_records_another_value
+--- PASS: TestCheckHPADecided/HPA_records_another_value (0.00s)
+--- PASS: TestCheckHPADecided (0.00s)
+=== RUN   TestGetHPAState
+--- PASS: TestGetHPAState (0.00s)
+=== RUN   TestHPAScaleUpFailure
+=== RUN   TestHPAScaleUpFailure/unschedulable_Pod_while_the_HPA_holds_maxReplicas
+--- PASS: TestHPAScaleUpFailure/unschedulable_Pod_while_the_HPA_holds_maxReplicas (0.00s)
+=== RUN   TestHPAScaleUpFailure/Pod_rejected_at_admission
+--- PASS: TestHPAScaleUpFailure/Pod_rejected_at_admission (0.00s)
+=== RUN   TestHPAScaleUpFailure/HPA_no_longer_decides_on_maxReplicas
+--- PASS: TestHPAScaleUpFailure/HPA_no_longer_decides_on_maxReplicas (0.00s)
+=== RUN   TestHPAScaleUpFailure/no_Pod_problem
+--- PASS: TestHPAScaleUpFailure/no_Pod_problem (0.00s)
+--- PASS: TestHPAScaleUpFailure (0.00s)
+=== RUN   TestHPAAllocatedClaims
+--- PASS: TestHPAAllocatedClaims (0.00s)
+=== RUN   TestHPARunFailureMessage
+--- PASS: TestHPARunFailureMessage (0.00s)
+=== RUN   TestHPACleanup
+=== RUN   TestHPACleanup/bounded_when_the_API_server_does_not_answer
+--- PASS: TestHPACleanup/bounded_when_the_API_server_does_not_answer (1.65s)
+=== RUN   TestHPACleanup/continues_after_a_failed_step_and_reports_it
+--- PASS: TestHPACleanup/continues_after_a_failed_step_and_reports_it (0.00s)
+=== RUN   TestHPACleanup/reports_workload_Pods_that_are_never_removed
+--- PASS: TestHPACleanup/reports_workload_Pods_that_are_never_removed (1.00s)
+=== RUN   TestHPACleanup/reports_ResourceClaims_that_stay_allocated
+--- PASS: TestHPACleanup/reports_ResourceClaims_that_stay_allocated (1.00s)
+=== RUN   TestHPACleanup/nothing_to_clean_up_after_a_failed_setup
+--- PASS: TestHPACleanup/nothing_to_clean_up_after_a_failed_setup (0.00s)
+--- PASS: TestHPACleanup (3.65s)
+=== RUN   TestHPACleanupFitsReserve
+--- PASS: TestHPACleanupFitsReserve (0.00s)
+=== RUN   TestHPARunContext
+--- PASS: TestHPARunContext (0.00s)
+=== RUN   TestHoldStatePermanentAPIError
+--- PASS: TestHoldStatePermanentAPIError (0.00s)
+=== RUN   TestHoldStateRequiresObservationThroughoutTheWindow
+--- PASS: TestHoldStateRequiresObservationThroughoutTheWindow (0.27s)
+=== RUN   TestHoldStateRejectsSlowSuccessfulObservation
+--- PASS: TestHoldStateRejectsSlowSuccessfulObservation (0.40s)
+=== RUN   TestHoldStateRequiresAFinalObservation
+--- PASS: TestHoldStateRequiresAFinalObservation (0.25s)
+=== RUN   TestRegisteredFlagGroupsMatchFlags
+--- PASS: TestRegisteredFlagGroupsMatchFlags (0.00s)
+=== RUN   TestWorkloadSandboxing
+    workload_sandboxing_test.go:90: Skipping workload sandboxing test: no known sandboxed RuntimeClass found. Specify -sandbox-runtime-class to run.
+--- SKIP: TestWorkloadSandboxing (0.05s)
+=== RUN   TestParseProbeLogs
+=== RUN   TestParseProbeLogs/full_pass
+--- PASS: TestParseProbeLogs/full_pass (0.00s)
+=== RUN   TestParseProbeLogs/pid_isolation_failure_and_unreadable_boot_id
+--- PASS: TestParseProbeLogs/pid_isolation_failure_and_unreadable_boot_id (0.00s)
+=== RUN   TestParseProbeLogs/network,_kernel_and_fs_failure
+--- PASS: TestParseProbeLogs/network,_kernel_and_fs_failure (0.00s)
+=== RUN   TestParseProbeLogs/probe_died_before_completing
+--- PASS: TestParseProbeLogs/probe_died_before_completing (0.00s)
+=== RUN   TestParseProbeLogs/empty_logs
+--- PASS: TestParseProbeLogs/empty_logs (0.00s)
+--- PASS: TestParseProbeLogs (0.00s)
+=== RUN   TestSandboxProbeScriptRuns
+--- PASS: TestSandboxProbeScriptRuns (0.02s)
+=== RUN   TestKernelIdentitiesDiffer
+=== RUN   TestKernelIdentitiesDiffer/gVisor_reports_its_own_kernel_release,_version_and_boot_id
+--- PASS: TestKernelIdentitiesDiffer/gVisor_reports_its_own_kernel_release,_version_and_boot_id (0.00s)
+=== RUN   TestKernelIdentitiesDiffer/Kata_guest_with_the_same_kernel_release_still_has_a_different_boot_id
+--- PASS: TestKernelIdentitiesDiffer/Kata_guest_with_the_same_kernel_release_still_has_a_different_boot_id (0.00s)
+=== RUN   TestKernelIdentitiesDiffer/plain_runc_container_shares_the_host_kernel_identity
+--- PASS: TestKernelIdentitiesDiffer/plain_runc_container_shares_the_host_kernel_identity (0.00s)
+=== RUN   TestKernelIdentitiesDiffer/unreadable_fields_are_ignored_rather_than_counted_as_different
+--- PASS: TestKernelIdentitiesDiffer/unreadable_fields_are_ignored_rather_than_counted_as_different (0.00s)
+=== RUN   TestKernelIdentitiesDiffer/release_alone_is_enough_when_nothing_else_is_readable
+--- PASS: TestKernelIdentitiesDiffer/release_alone_is_enough_when_nothing_else_is_readable (0.00s)
+--- PASS: TestKernelIdentitiesDiffer (0.00s)
+=== RUN   TestIsKnownSandboxedRuntime
+=== RUN   TestIsKnownSandboxedRuntime/gvisor_by_name
+--- PASS: TestIsKnownSandboxedRuntime/gvisor_by_name (0.00s)
+=== RUN   TestIsKnownSandboxedRuntime/runsc_by_handler
+--- PASS: TestIsKnownSandboxedRuntime/runsc_by_handler (0.00s)
+=== RUN   TestIsKnownSandboxedRuntime/kata_by_name
+--- PASS: TestIsKnownSandboxedRuntime/kata_by_name (0.00s)
+=== RUN   TestIsKnownSandboxedRuntime/kata-qemu_by_name
+--- PASS: TestIsKnownSandboxedRuntime/kata-qemu_by_name (0.00s)
+=== RUN   TestIsKnownSandboxedRuntime/kata-clh_by_name
+--- PASS: TestIsKnownSandboxedRuntime/kata-clh_by_name (0.00s)
+=== RUN   TestIsKnownSandboxedRuntime/AKS_pod_sandboxing
+--- PASS: TestIsKnownSandboxedRuntime/AKS_pod_sandboxing (0.00s)
+=== RUN   TestIsKnownSandboxedRuntime/sandboxed_containers
+--- PASS: TestIsKnownSandboxedRuntime/sandboxed_containers (0.00s)
+=== RUN   TestIsKnownSandboxedRuntime/quark_runtime
+--- PASS: TestIsKnownSandboxedRuntime/quark_runtime (0.00s)
+=== RUN   TestIsKnownSandboxedRuntime/krun_runtime
+--- PASS: TestIsKnownSandboxedRuntime/krun_runtime (0.00s)
+=== RUN   TestIsKnownSandboxedRuntime/crun-krun_handler
+--- PASS: TestIsKnownSandboxedRuntime/crun-krun_handler (0.00s)
+=== RUN   TestIsKnownSandboxedRuntime/standard_runc
+--- PASS: TestIsKnownSandboxedRuntime/standard_runc (0.00s)
+=== RUN   TestIsKnownSandboxedRuntime/crun_runtime
+--- PASS: TestIsKnownSandboxedRuntime/crun_runtime (0.00s)
+=== RUN   TestIsKnownSandboxedRuntime/default_runtime
+--- PASS: TestIsKnownSandboxedRuntime/default_runtime (0.00s)
+=== RUN   TestIsKnownSandboxedRuntime/nil_runtimeclass
+--- PASS: TestIsKnownSandboxedRuntime/nil_runtimeclass (0.00s)
+--- PASS: TestIsKnownSandboxedRuntime (0.00s)
+=== RUN   TestBuildProbePod
+--- PASS: TestBuildProbePod (0.00s)
+=== RUN   TestResolveSandboxedRuntimeClass
+=== RUN   TestResolveSandboxedRuntimeClass/auto-detects_a_known_RuntimeClass
+    workload_sandboxing_test.go:193: Discovered sandboxed RuntimeClass "kata" (handler: kata-qemu)
+--- PASS: TestResolveSandboxedRuntimeClass/auto-detects_a_known_RuntimeClass (0.00s)
+=== RUN   TestResolveSandboxedRuntimeClass/explicit_RuntimeClass_is_used_even_if_not_a_known_name
+    workload_sandboxing_test.go:182: Found specified sandboxed RuntimeClass "custom-sandbox" (handler: custom-handler)
+--- PASS: TestResolveSandboxedRuntimeClass/explicit_RuntimeClass_is_used_even_if_not_a_known_name (0.00s)
+=== RUN   TestResolveSandboxedRuntimeClass/explicit_RuntimeClass_fails_when_missing
+--- PASS: TestResolveSandboxedRuntimeClass/explicit_RuntimeClass_fails_when_missing (0.00s)
+=== RUN   TestResolveSandboxedRuntimeClass/returns_errNoSandboxedRuntimeClass_when_none_detected
+--- PASS: TestResolveSandboxedRuntimeClass/returns_errNoSandboxedRuntimeClass_when_none_detected (0.00s)
+--- PASS: TestResolveSandboxedRuntimeClass (0.00s)
+PASS
+ok  	github.com/kubernetes-sigs/ai-conformance/test	1906.995s
+
+=== Skipped
+=== SKIP: test TestAdvancedInferenceIngress (0.00s)
+    advanced_ingress_inference_test.go:209: Skipping Advanced Inference Ingress test: -gaie-gateway-class not set. Set it to the name of a GatewayClass that supports GAIE. Platforms that do not support GAIE may leave it unset to opt out.
+
+=== SKIP: test TestAIServiceMetrics (0.00s)
+    ai_service_metrics_test.go:106: AI service metrics test is not configured; set -service-metrics-prometheus-service=<namespace>/<name>:<port> or -service-metrics-query-url=<url> to point the test at the platform's monitoring query API
+
+=== SKIP: test TestHPAAutoscaling (0.00s)
+    hpa_autoscaling_test.go:116: HPA autoscaling test is not configured; if the platform does not support the HorizontalPodAutoscaler, mark pod_autoscaling N/A, otherwise configure the custom metrics pipeline described in test/README.md and set -hpa-custom-metric-name
+
+=== SKIP: test TestHPAMetricServer (0.00s)
+    hpa_autoscaling_unit_test.go:296: python3 is not installed; the metric server is exercised only by the cluster test
+
+=== SKIP: test TestWorkloadSandboxing (0.05s)
+    workload_sandboxing_test.go:90: Skipping workload sandboxing test: no known sandboxed RuntimeClass found. Specify -sandbox-runtime-class to run.
+
+DONE 519 tests, 5 skipped in 1906.996s
