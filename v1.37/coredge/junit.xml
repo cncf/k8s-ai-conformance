@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="29" failures="0" errors="0" time="568.789050">
+	<testsuite tests="29" failures="0" skipped="3" time="568.789000" name="github.com/kubernetes-sigs/ai-conformance/test" timestamp="2026-12-22T10:14:50Z">
+		<properties>
+			<property name="go.version" value="go1.25.0 linux/amd64"></property>
+		</properties>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorClusterAutoscaling" time="0.000000">
+			<skipped message="=== RUN   TestAcceleratorClusterAutoscaling&#xA;    cluster_autoscaling_test.go:70: cluster autoscaling test is not configured; if the platform has no cluster autoscaler, mark cluster_autoscaling N/A, otherwise set -autoscaler-node-pool-label=&lt;key&gt;=&lt;value&gt;&#xA;--- SKIP: TestAcceleratorClusterAutoscaling (0.00s)&#xA;"></skipped>
+		</testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestHPAAutoscaling" time="0.000000">
+			<skipped message="=== RUN   TestHPAAutoscaling&#xA;    hpa_autoscaling_test.go:116: HPA autoscaling test is not configured; if the platform does not support the HorizontalPodAutoscaler, mark pod_autoscaling N/A, otherwise configure the custom metrics pipeline described in test/README.md and set -hpa-custom-metric-name&#xA;--- SKIP: TestHPAAutoscaling (0.00s)&#xA;"></skipped>
+		</testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestWorkloadSandboxing" time="0.100000">
+			<skipped message="=== RUN   TestWorkloadSandboxing&#xA;    workload_sandboxing_test.go:90: Skipping workload sandboxing test: no known sandboxed RuntimeClass found. Specify -sandbox-runtime-class to run.&#xA;--- SKIP: TestWorkloadSandboxing (0.10s)&#xA;"></skipped>
+		</testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorPerformanceMetrics/MetricsEndpointReachable" time="0.000000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorPerformanceMetrics/PerAcceleratorUtilizationMetric" time="0.000000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorPerformanceMetrics/PerAcceleratorMemoryMetric" time="0.000000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorPerformanceMetrics/OptionalMetrics" time="0.000000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorPerformanceMetrics" time="0.100000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAdvancedInferenceIngress/GatewayReadiness" time="0.140000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAdvancedInferenceIngress/EndpointPickerRouting" time="15.200000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAdvancedInferenceIngress" time="66.450000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestSecureAcceleratorAccess/PositiveAccessTest" time="38.500000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestSecureAcceleratorAccess/NegativeIsolationTest" time="35.480000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestSecureAcceleratorAccess/MultiContainerIsolationTest" time="36.190000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestSecureAcceleratorAccess" time="116.500000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAIServiceMetrics" time="139.400000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestRobustCRDControllerOperation/OperatorPodsRunning" time="0.160000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestRobustCRDControllerOperation/CRDRegistered" time="0.790000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestRobustCRDControllerOperation/WebhookOperational" time="0.380000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestRobustCRDControllerOperation/WebhookRejectsInvalidCR" time="0.110000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestRobustCRDControllerOperation/ControllerReconcilesCR" time="85.160000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestRobustCRDControllerOperation" time="92.690000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorDriverRuntimeManagement/VerifiableMechanismExposed" time="0.180000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorDriverRuntimeManagement/DriverAndRuntimeCompatibility" time="0.100000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestAcceleratorDriverRuntimeManagement" time="48.050000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestGangScheduling/PositiveGangScheduling" time="12.250000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestGangScheduling/NegativeGangScheduling" time="30.060000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestGangScheduling" time="42.320000"></testcase>
+		<testcase classname="github.com/kubernetes-sigs/ai-conformance/test" name="TestGatewayAPIInference" time="63.160000"></testcase>
+	</testsuite>
+</testsuites>
