@@ -1,0 +1,144 @@
+# Kubernetes AI Conformance Checklist - v1.37
+# Notes: This checklist is based on the Kubernetes AI Conformance document.
+# Participants should fill in the 'status', 'evidence', and 'notes' fields for each requirement.
+#
+# Hybrid Verification Approach for v1.37:
+# - For requirements with automated tests (e.g., Secure Accelerator Access, Gang Scheduling),
+#   you can link to the test output files (e.g., e2e.log, junit.xml) in the 'evidence' list.
+# - For requirements without automated tests, please provide manual evidence (e.g., documentation URLs,
+#   screenshots, or self-attestation logs).
+#
+# Example of evidence for automated test:
+#   evidence:
+#     - "file://results/junit.xml#TestSecureAcceleratorAccess"
+#     - "file://results/e2e.log"
+#
+# Example of evidence for manual verification:
+#   evidence:
+#     - "https://docs.vendor.com/features/workload-sandboxing"
+
+metadata:
+  kubernetesVersion: v1.37
+  platformName: "Coredge Kubernetes Platform"
+  platformVersion: "v1.37.2-ckp"
+  vendorName: "Coredge"
+  websiteUrl: "https://coredge.io"
+  documentationUrl: "https://coredgerepo.blob.core.windows.net/ckp-scripts/index.html"
+  description: "A custom Kubernetes distro."
+  contactEmailAddress: "abhimanyu@coredge.io"
+  k8sConformanceUrl: "https://github.com/cncf/k8s-conformance/tree/master/v1.37/Coredge"
+
+spec:
+  accelerators:
+    - id: driver_runtime_management
+      description: "Provide a verifiable mechanism for ensuring that compatible accelerator drivers and corresponding container runtime configurations are correctly installed and maintained on nodes with accelerators. Once the accelerator supports exposing driver and runtime version information as part of DRA, then the platform should use the DRA mechanism for verification."
+      level: SHOULD
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/coredge/junit.xml#TestAcceleratorDriverRuntimeManagement"
+        - "file://v1.37/coredge/e2e.log"
+      notes: "TestAcceleratorDriverRuntimeManagement passed. ckpctl installs the NVIDIA driver and nvidia-container-toolkit on GPU workers and sets the containerd runtime. The test verified the driver (580.196.07) from inside a container. The node does not advertise the driver version as a label, so the test logs a warning for that check."
+    - id: gpu_sharing
+      description: "For accelerators that support static GPU sharing, provide well-defined mechanisms for at least one GPU sharing strategy to improve utilization for workloads that do not require a full dedicated GPU. If hardware-level partitioning is supported, then these fractional GPU resources should be exposed as schedulable resources. If software-based sharing (e.g. time-slicing) is supported, then oversubscription of GPUs should be allowed. Forward-looking: Once the accelerator supports static GPU sharing as part of DRA, the platform should expose the DRA mechanism to allow users to leverage static GPU sharing. Once the accelerator supports dynamic GPU sharing as part of DRA and the partitionable devices feature is GA, the platform should expose the DRA mechanism to allow users to leverage dynamic GPU sharing."
+      level: SHOULD
+      status: "Not Implemented"
+      evidence: []
+      notes: "CKP does not configure time-slicing or MIG by default, and GPU sharing was not demonstrated in this submission."
+    - id: virtualized_accelerator
+      description: "For accelerators that support virtualized accelerator technologies (e.g. vGPU), provide well-defined mechanisms for these to be exposed and managed, maintaining consistency with physical fractional GPUs. Forward-looking: Once the accelerator supports virtualized accelerator technologies as part of DRA, then the platform should use the DRA mechanism."
+      level: SHOULD
+      status: "Not Implemented"
+      evidence: []
+      notes: "vGPU was not demonstrated in this submission."
+  networking:
+    - id: ai_inference
+      description: "Support the Kubernetes Gateway API with an implementation for advanced traffic management for inference services, which enables capabilities like weighted traffic splitting, header-based routing (for OpenAI protocol headers), and optional integration with service meshes."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/coredge/junit.xml#TestGatewayAPIInference"
+        - "file://v1.37/coredge/e2e.log"
+      notes: "TestGatewayAPIInference passed with Gateway API v1.6.3 and agentgateway v1.7.0: header-based routing and weighted traffic splitting."
+    - id: advanced_inference_ingress
+      description: "Support an implementation of the Gateway API Inference Extension (GAIE), which can route requests to models hosted on Kubernetes. The implementation supports serving LLMs and making advanced routing decisions (e.g., K/V cache-aware routing) based on metrics and capabilities advertised by the underlying model serving platform."
+      level: SHOULD
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/coredge/junit.xml#TestAdvancedInferenceIngress"
+        - "file://v1.37/coredge/e2e.log"
+      notes: "TestAdvancedInferenceIngress passed with Gateway API Inference Extension v1.6.2 and agentgateway v1.7.0: requests were routed by the endpoint picker."
+    - id: high_performance_networking
+      description: "If high performance pod-to-pod communication is needed, then provide well-defined mechanisms for these specialized network resources to be managed and exposed such that their characteristics should be discoverable to enable informed scheduling or workload configuration and to enable pods to attach to multiple network interfaces. Platforms should use DRA as the mechanism to manage and expose these specialized network resources (e.g., DRANET)."
+      level: SHOULD
+      status: "Not Implemented"
+      evidence: []
+      notes: "Not demonstrated in this submission."
+    - id: disaggregated_inference
+      description: "Support the deployment and operation of disaggregated inference architectures. To be conformant, the platform should demonstrate that it can successfully install and run a disaggregated inference solution (e.g., vLLM, SGLang, llm-d, or Dynamo, with separate instances for distinct phases like prefill and decode). Disaggregated serving splits phases such as prefill and decode into separately scalable components so each phase can match different compute/memory/network needs, improving GPU utilization and tail latency while enabling higher throughput under mixed and bursty LLM workloads."
+      level: SHOULD
+      status: "Not Implemented"
+      evidence: []
+      notes: "Not demonstrated in this submission."
+  schedulingOrchestration:
+    - id: gang_scheduling
+      description: "The platform must allow for the installation and successful operation of at least one gang scheduling solution that ensures all-or-nothing scheduling for distributed AI workloads (e.g. Kueue, Volcano, etc.) To be conformant, the vendor must demonstrate that their platform can successfully run at least one such solution."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/coredge/junit.xml#TestGangScheduling"
+        - "file://v1.37/coredge/e2e.log"
+      notes: "TestGangScheduling passed with Kueue v0.18.2. Both cases passed: a job that fits runs as a whole, and a job that does not fit starts no pods."
+    - id: cluster_autoscaling
+      description: "If the platform provides a cluster autoscaler or an equivalent mechanism, it must be able to scale up/down node groups containing specific accelerator types based on pending pods requesting those accelerators."
+      level: MUST
+      status: "N/A"
+      evidence: []
+      notes: "CKP is installed on machines that the customer provides (bare metal or existing VMs). It does not create or delete machines, has no scalable node groups, and does not ship a cluster autoscaler. Nodes are added and removed by an administrator, so this conditional requirement does not apply."
+    - id: pod_autoscaling
+      description: "If the platform supports the HorizontalPodAutoscaler, it must function correctly for pods utilizing accelerators. This includes the ability to scale these Pods based on custom metrics relevant to AI/ML workloads."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "pod_autoscaling.md"
+      notes: "CKP supports the HorizontalPodAutoscaler (autoscaling/v2) for pods that request GPUs. The guide shows how to scale a GPU Deployment on GPU utilization with dcgm-exporter, Prometheus and prometheus-adapter. TestHPAAutoscaling was left unconfigured, so the log shows it as skipped, because the test needs at least two GPUs free at once (-hpa-max-replicas must be 2 or more) and our test cluster had one. This item is therefore supported by documentation."
+  observability:
+    - id: accelerator_metrics
+      description: "For supported accelerator types, the platform must allow for the installation and successful operation of at least one accelerator metrics solution that exposes fine-grained performance metrics via a standardized, machine-readable metrics endpoint. This must include a core set of metrics for per-accelerator utilization and memory usage. Additionally, other relevant metrics such as temperature, power draw, and interconnect bandwidth should be exposed if the underlying hardware or virtualization layer makes they available. The list of metrics should align with emerging standards, such as OpenTelemetry metrics, to ensure interoperability. The platform may provide a managed solution, but this is not required for conformance."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/coredge/junit.xml#TestAcceleratorPerformanceMetrics"
+        - "file://v1.37/coredge/e2e.log"
+      notes: "TestAcceleratorPerformanceMetrics passed. dcgm-exporter from the CKP nvidia-gpu add-on exposes per-GPU utilization, memory, temperature, power and interconnect metrics in Prometheus format."
+    - id: ai_service_metrics
+      description: "Provide a monitoring system capable of discovering and collecting metrics from workloads that expose them in a standard format (e.g. Prometheus exposition format). This ensures easy integration for collecting key metrics from common AI frameworks and servers."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/coredge/junit.xml#TestAIServiceMetrics"
+        - "file://v1.37/coredge/e2e.log"
+      notes: "TestAIServiceMetrics passed with kube-prometheus-stack 91.9.0: request count, latency and queue depth were collected from a test inference service."
+  security:
+    - id: secure_accelerator_access
+      description: "Ensure that access to accelerators from within containers is properly isolated and mediated by the Kubernetes resource management framework (device plugin or DRA) and container runtime, preventing unauthorized access or interference between workloads."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/coredge/junit.xml#TestSecureAcceleratorAccess"
+        - "file://v1.37/coredge/e2e.log"
+      notes: "TestSecureAcceleratorAccess passed with the NVIDIA device plugin from the CKP nvidia-gpu add-on. A container sees a GPU only if it requested one, including between two containers of the same pod."
+    - id: workload_sandboxing
+      description: "Provide a mechanism to run workloads in a sandbox that provides strong isolation from the host node kernel. This is crucial for AI agent use cases that may execute untrusted code. The sandbox should isolate the workload's process, memory, filesystem, and network access from the host node and other co-located pods."
+      level: SHOULD
+      status: "Not Implemented"
+      evidence: []
+      notes: "CKP does not ship a sandboxed RuntimeClass by default. Not demonstrated in this submission."
+  operator:
+    - id: robust_controller
+      description: "The platform must prove that at least one complex AI operator with a CRD (e.g., Ray, Kubeflow) can be installed and functions reliably. This includes verifying that the operator's pods run correctly, its webhooks are operational, and its custom resources can be reconciled."
+      level: MUST
+      status: "Implemented"
+      evidence:
+        - "file://v1.37/coredge/junit.xml#TestRobustCRDControllerOperation"
+        - "file://v1.37/coredge/e2e.log"
+      notes: "TestRobustCRDControllerOperation passed with Kubeflow Trainer 2.3.0: the operator, CRDs and webhook work, and a TrainJob was reconciled to completion."
