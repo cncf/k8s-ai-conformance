@@ -146,6 +146,7 @@ For the full and up-to-date requirements, see the [conformance versions](https:/
 
 - [FAQ](faq.md) - Common questions about the program
 - [Instructions](instructions.md) - How to prepare and submit your conformance results
+- [Reviewing submissions](REVIEWING.md) - How community members review a result submission
 - [Terms & Conditions](terms-conditions/Certified_AI_Platform.md) - Legal requirements for certification
 
 ### Conformance Checklists
